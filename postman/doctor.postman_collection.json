@@ -1,0 +1,223 @@
+{
+  "info": {
+    "name": "Doctor Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "doctor_url", "value": "http://localhost:5002" }
+  ],
+  "item": [
+    {
+      "name": "Doctor & Schedule Service",
+      "item": [
+        {
+          "name": "1. GET /health",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/health", "host": ["{{doctor_url}}"], "path": ["health"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 and service doctor', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json().service).to.eql('doctor');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "2. GET /api/doctors",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/doctors", "host": ["{{doctor_url}}"], "path": ["api", "doctors"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200, 5 doctors, fee is a number', function () {",
+            "  pm.response.to.have.status(200);",
+            "  const b = pm.response.json();",
+            "  const list = Array.isArray(b) ? b : (b.doctors || b.data || []);",
+            "  pm.expect(list).to.have.lengthOf(5);",
+            "  list.forEach(function (d) { pm.expect(d.fee).to.be.a('number'); });",
+            "  pm.expect(list[0].fee).to.eql(600.0);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "3. GET /api/doctors?specialty=ENT",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/doctors?specialty=ENT", "host": ["{{doctor_url}}"], "path": ["api", "doctors"], "query": [{ "key": "specialty", "value": "ENT" }] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200, only Dr. Hany Fawzy', function () {",
+            "  pm.response.to.have.status(200);",
+            "  const b = pm.response.json();",
+            "  const list = Array.isArray(b) ? b : (b.doctors || b.data || []);",
+            "  pm.expect(list).to.have.lengthOf(1);",
+            "  pm.expect(list[0].name).to.include('Hany Fawzy');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "4. GET /api/doctors/1",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/doctors/1", "host": ["{{doctor_url}}"], "path": ["api", "doctors", "1"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200', function () { pm.response.to.have.status(200); });"
+          ] } }]
+        },
+        {
+          "name": "5. GET /api/doctors/99",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/doctors/99", "host": ["{{doctor_url}}"], "path": ["api", "doctors", "99"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404 NOT_FOUND', function () {",
+            "  pm.response.to.have.status(404);",
+            "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "6. GET /api/doctors/1/slots",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/doctors/1/slots", "host": ["{{doctor_url}}"], "path": ["api", "doctors", "1", "slots"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200, 4 slots sorted by date then time', function () {",
+            "  pm.response.to.have.status(200);",
+            "  const b = pm.response.json();",
+            "  const list = Array.isArray(b) ? b : (b.slots || b.data || []);",
+            "  pm.expect(list).to.have.lengthOf(4);",
+            "  const keys = list.map(function (s) { return s.date + ' ' + s.time; });",
+            "  const sorted = keys.slice().sort();",
+            "  pm.expect(keys).to.eql(sorted);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "7. GET /api/doctors/1/slots?date=2026-12-27",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/doctors/1/slots?date=2026-12-27", "host": ["{{doctor_url}}"], "path": ["api", "doctors", "1", "slots"], "query": [{ "key": "date", "value": "2026-12-27" }] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200, 2 slots', function () {",
+            "  pm.response.to.have.status(200);",
+            "  const b = pm.response.json();",
+            "  const list = Array.isArray(b) ? b : (b.slots || b.data || []);",
+            "  pm.expect(list).to.have.lengthOf(2);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "8. GET /api/doctors/1/slots?date=27-12-2026",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/doctors/1/slots?date=27-12-2026", "host": ["{{doctor_url}}"], "path": ["api", "doctors", "1", "slots"], "query": [{ "key": "date", "value": "27-12-2026" }] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 VALIDATION_ERROR', function () {",
+            "  pm.response.to.have.status(400);",
+            "  pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "9. GET /api/doctors/99/slots",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/doctors/99/slots", "host": ["{{doctor_url}}"], "path": ["api", "doctors", "99", "slots"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404', function () {",
+            "  pm.response.to.have.status(404);",
+            "  pm.expect(pm.response.json().error).to.exist;",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "10. GET /api/slots/1",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/slots/1", "host": ["{{doctor_url}}"], "path": ["api", "slots", "1"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200', function () { pm.response.to.have.status(200); });"
+          ] } }]
+        },
+        {
+          "name": "11. GET /api/slots/999",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/slots/999", "host": ["{{doctor_url}}"], "path": ["api", "slots", "999"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404', function () {",
+            "  pm.response.to.have.status(404);",
+            "  pm.expect(pm.response.json().error).to.exist;",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "12. PUT /api/slots/1/reserve",
+          "request": { "method": "PUT", "url": { "raw": "{{doctor_url}}/api/slots/1/reserve", "host": ["{{doctor_url}}"], "path": ["api", "slots", "1", "reserve"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200, status BOOKED', function () {",
+            "  pm.response.to.have.status(200);",
+            "  const b = pm.response.json();",
+            "  const s = b.slot || b.data || b;",
+            "  pm.expect(s.status).to.eql('BOOKED');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "13. PUT /api/slots/1/reserve (again)",
+          "request": { "method": "PUT", "url": { "raw": "{{doctor_url}}/api/slots/1/reserve", "host": ["{{doctor_url}}"], "path": ["api", "slots", "1", "reserve"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('409 SLOT_NOT_AVAILABLE', function () {",
+            "  pm.response.to.have.status(409);",
+            "  pm.expect(pm.response.json().error.code).to.eql('SLOT_NOT_AVAILABLE');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "14. GET /api/doctors/1/slots (slot 1 gone)",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/doctors/1/slots", "host": ["{{doctor_url}}"], "path": ["api", "doctors", "1", "slots"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200, slot 1 not in list', function () {",
+            "  pm.response.to.have.status(200);",
+            "  const b = pm.response.json();",
+            "  const list = Array.isArray(b) ? b : (b.slots || b.data || []);",
+            "  const ids = list.map(function (s) { return s.id; });",
+            "  pm.expect(ids).to.not.include(1);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "15. PUT /api/slots/1/release",
+          "request": { "method": "PUT", "url": { "raw": "{{doctor_url}}/api/slots/1/release", "host": ["{{doctor_url}}"], "path": ["api", "slots", "1", "release"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200, status AVAILABLE', function () {",
+            "  pm.response.to.have.status(200);",
+            "  const b = pm.response.json();",
+            "  const s = b.slot || b.data || b;",
+            "  pm.expect(s.status).to.eql('AVAILABLE');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "16. PUT /api/slots/1/release (again)",
+          "request": { "method": "PUT", "url": { "raw": "{{doctor_url}}/api/slots/1/release", "host": ["{{doctor_url}}"], "path": ["api", "slots", "1", "release"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('409 INVALID_STATUS', function () {",
+            "  pm.response.to.have.status(409);",
+            "  pm.expect(pm.response.json().error.code).to.eql('INVALID_STATUS');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "17. PUT /api/slots/999/reserve",
+          "request": { "method": "PUT", "url": { "raw": "{{doctor_url}}/api/slots/999/reserve", "host": ["{{doctor_url}}"], "path": ["api", "slots", "999", "reserve"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404', function () {",
+            "  pm.response.to.have.status(404);",
+            "  pm.expect(pm.response.json().error).to.exist;",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "18. GET /api/nothing",
+          "request": { "method": "GET", "url": { "raw": "{{doctor_url}}/api/nothing", "host": ["{{doctor_url}}"], "path": ["api", "nothing"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404 JSON, not HTML', function () {",
+            "  pm.response.to.have.status(404);",
+            "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+            "  pm.expect(pm.response.json().error).to.exist;",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "19. DELETE /api/doctors",
+          "request": { "method": "DELETE", "url": { "raw": "{{doctor_url}}/api/doctors", "host": ["{{doctor_url}}"], "path": ["api", "doctors"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('405 JSON', function () {",
+            "  pm.response.to.have.status(405);",
+            "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+            "  pm.expect(pm.response.json().error).to.exist;",
+            "});"
+          ] } }]
+        }
+      ]
+    }
+  ]
+}
