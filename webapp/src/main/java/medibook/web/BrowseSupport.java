@@ -2,31 +2,21 @@ package medibook.web;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import edu.medi.medibook.client.ApiClient;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.util.Properties;
 
 final class BrowseSupport {
     private BrowseSupport() {
     }
 
     static String doctorServiceUrl() throws IOException {
-        Properties properties = new Properties();
-        try (InputStream input = BrowseSupport.class.getClassLoader()
-                .getResourceAsStream("config.properties")) {
-            if (input == null) {
-                throw new IOException("Missing config.properties");
-            }
-            properties.load(input);
-        }
-
-        String url = properties.getProperty("doctor.url");
+        String url = new ApiClient().getDoctorServiceUrl();
         if (url == null || url.isBlank()) {
-            throw new IOException("Missing doctor.url in config.properties");
+            throw new IOException("Missing DOCTOR_SERVICE_URL in config.properties");
         }
         return url.replaceAll("/+$", "");
     }

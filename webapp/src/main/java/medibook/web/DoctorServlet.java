@@ -3,12 +3,12 @@ package medibook.web;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import edu.medi.medibook.client.ApiClient;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import medibook.web.ApiClient;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -22,6 +22,8 @@ import java.util.TreeSet;
 
 @WebServlet(urlPatterns = {"/index", "/doctors"})
 public class DoctorServlet extends HttpServlet {
+    private final ApiClient apiClient = new ApiClient();
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -33,12 +35,12 @@ public class DoctorServlet extends HttpServlet {
             return;
         }
 
-        ApiClient.ApiResponse allResponse = ApiClient.get(baseUrl + "/api/doctors");
-        if (allResponse.getStatusCode() != HttpServletResponse.SC_OK) {
+        ApiClient.ApiResponse allResponse = apiClient.get(baseUrl, "/api/doctors");
+        if (allResponse.getStatus() != HttpServletResponse.SC_OK) {
             BrowseSupport.forwardError(
                     request,
                     response,
-                    BrowseSupport.errorMessage(allResponse.getJson(), allResponse.getStatusCode())
+                    BrowseSupport.errorMessage(allResponse.getJson(), allResponse.getStatus())
             );
             return;
         }
@@ -65,16 +67,16 @@ public class DoctorServlet extends HttpServlet {
 
         List<Map<String, Object>> doctors = allDoctors;
         if (!selectedSpecialty.isEmpty()) {
-            String url = baseUrl + "/api/doctors?specialty="
+            String path = "/api/doctors?specialty="
                     + URLEncoder.encode(selectedSpecialty, StandardCharsets.UTF_8);
-            ApiClient.ApiResponse filteredResponse = ApiClient.get(url);
-            if (filteredResponse.getStatusCode() != HttpServletResponse.SC_OK) {
+            ApiClient.ApiResponse filteredResponse = apiClient.get(baseUrl, path);
+            if (filteredResponse.getStatus() != HttpServletResponse.SC_OK) {
                 BrowseSupport.forwardError(
                         request,
                         response,
                         BrowseSupport.errorMessage(
                                 filteredResponse.getJson(),
-                                filteredResponse.getStatusCode()
+                                filteredResponse.getStatus()
                         )
                 );
                 return;

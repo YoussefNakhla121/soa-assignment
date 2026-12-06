@@ -80,8 +80,11 @@ public class ApiClient {
         try {
             HttpResponse<String> response = httpClient.send(
                     builder.build(), HttpResponse.BodyHandlers.ofString());
-            JsonObject parsed = parseJson(response.body());
-            return new ApiResponse(response.statusCode(), parsed);
+            JsonElement parsed = parseJson(response.body());
+            JsonObject objectBody = parsed.isJsonObject()
+                    ? parsed.getAsJsonObject()
+                    : new JsonObject();
+            return new ApiResponse(response.statusCode(), objectBody, parsed, false);
         } catch (IOException exception) {
             return ApiResponse.unavailable();
         } catch (InterruptedException exception) {
@@ -92,12 +95,11 @@ public class ApiClient {
         }
     }
 
-    private static JsonObject parseJson(String json) {
+    private static JsonElement parseJson(String json) {
         if (json == null || json.isBlank()) {
             return new JsonObject();
         }
-        JsonElement element = JsonParser.parseString(json);
-        return element.isJsonObject() ? element.getAsJsonObject() : new JsonObject();
+        return JsonParser.parseString(json);
     }
 
     private static Properties loadConfig() {
@@ -116,15 +118,22 @@ public class ApiClient {
     public static final class ApiResponse {
         private final int status;
         private final JsonObject body;
+        private final JsonElement json;
         private final boolean unavailable;
 
         public ApiResponse(int status, JsonObject body) {
-            this(status, body, false);
+            this(status, body, body, false);
         }
 
-        private ApiResponse(int status, JsonObject body, boolean unavailable) {
+        private ApiResponse(
+                int status,
+                JsonObject body,
+                JsonElement json,
+                boolean unavailable
+        ) {
             this.status = status;
             this.body = body;
+            this.json = json;
             this.unavailable = unavailable;
         }
 
@@ -134,7 +143,7 @@ public class ApiClient {
             error.addProperty("code", "SERVICE_UNAVAILABLE");
             error.addProperty("message", UNAVAILABLE_MESSAGE);
             body.add("error", error);
-            return new ApiResponse(503, body, true);
+            return new ApiResponse(503, body, body, true);
         }
 
         public int getStatus() {
@@ -143,6 +152,10 @@ public class ApiClient {
 
         public JsonObject getBody() {
             return body;
+        }
+
+        public JsonElement getJson() {
+            return json;
         }
 
         public boolean isUnavailable() {

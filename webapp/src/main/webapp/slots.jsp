@@ -21,6 +21,13 @@
     <p class="muted">Doctor <c:out value="${doctorId}"/></p>
     <p><a href="<c:url value='/index'/>">Back to doctors</a></p>
 
+    <form action="<c:url value='/slots'/>" method="get">
+        <input type="hidden" name="doctorId" value="<c:out value='${doctorId}'/>">
+        <label for="date">Filter by date</label>
+        <input id="date" type="date" name="date" value="<c:out value='${selectedDate}'/>">
+        <button type="submit">Filter</button>
+    </form>
+
     <c:choose>
         <c:when test="${empty slotsByDate}">
             <p>No available slots were found for this doctor.</p>

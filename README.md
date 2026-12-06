@@ -63,7 +63,7 @@ Patient uses Flask, MySQL Connector/Python, and Requests. Billing uses Flask and
 
 Package/deploy the `webapp` as a WAR to Tomcat 10. The web pages are protected by Member 3's session filter; sign in through the webapp before browsing.
 
-The browse servlets expect Member 3's `config.properties` to be on the webapp classpath and contain `doctor.url` (for example, the Doctor service base URL), and expect the shared `ApiClient` contract described below. Keep all service URLs and `TEAM_NUMBER` in the shared webapp configuration. The JSPs use Jakarta JSTL tags for escaped output and number formatting.
+The webapp's `config.properties` must be on the classpath and contain `PATIENT_SERVICE_URL`, `DOCTOR_SERVICE_URL`, `BILLING_SERVICE_URL`, and `TEAM_NUMBER`. The JSPs use Jakarta JSTL tags, which are included in the WAR dependencies.
 
 ## Postman
 
@@ -75,5 +75,5 @@ Import `postman/health.postman_collection.json` and `postman/doctor.postman_coll
 - Existing configuration conventions use `SERVICE_PORT`; the new services follow that naming.
 - The new service configurations use team number `33`, matching the current Doctor, Patient, and Billing configs. Update the team number consistently if the team changes it.
 - The existing Doctor configuration uses `root` with a different password, while Patient and Billing use `clinic_user` / `medibook_pass`. Confirm that Doctor's credentials match the local MySQL setup before starting it.
-- No Member 3 webapp core or `config.properties` was present when these browse pages were added. They do not create or replace `ApiClient`, `config.properties`, `error.jsp`, or authentication/filter code.
-- The browse servlets assume `medibook.web.ApiClient.get(String)` returns `medibook.web.ApiClient.ApiResponse`, with `getStatusCode()` and `getJson()` methods; `getJson()` returns Gson `JsonElement` because the Doctor endpoints return top-level JSON arrays. The error page is expected to display the request attribute `errorMessage`. Adjust these integration points to Member 3's actual API without changing their owned files here.
+- The shared `ApiClient` reads service URLs from `config.properties` and preserves JSON array responses used by the Doctor and slot listings.
+- The error page displays the request attribute `errorMessage` using escaped output.

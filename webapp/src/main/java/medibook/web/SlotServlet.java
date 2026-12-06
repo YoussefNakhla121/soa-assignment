@@ -3,12 +3,12 @@ package medibook.web;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import edu.medi.medibook.client.ApiClient;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import medibook.web.ApiClient;
 
 import java.io.IOException;
 import java.net.URLEncoder;
@@ -22,6 +22,8 @@ import java.util.TreeMap;
 
 @WebServlet("/slots")
 public class SlotServlet extends HttpServlet {
+    private final ApiClient apiClient = new ApiClient();
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -39,18 +41,19 @@ public class SlotServlet extends HttpServlet {
             return;
         }
 
-        String url = baseUrl + "/api/doctors/" + doctorId + "/slots";
+        String path = "/api/doctors/" + doctorId + "/slots";
         String date = request.getParameter("date");
         if (date != null && !date.isBlank()) {
-            url += "?date=" + URLEncoder.encode(date.trim(), StandardCharsets.UTF_8);
+            date = date.trim();
+            path += "?date=" + URLEncoder.encode(date, StandardCharsets.UTF_8);
         }
 
-        ApiClient.ApiResponse slotsResponse = ApiClient.get(url);
-        if (slotsResponse.getStatusCode() != HttpServletResponse.SC_OK) {
+        ApiClient.ApiResponse slotsResponse = apiClient.get(baseUrl, path);
+        if (slotsResponse.getStatus() != HttpServletResponse.SC_OK) {
             BrowseSupport.forwardError(
                     request,
                     response,
-                    BrowseSupport.errorMessage(slotsResponse.getJson(), slotsResponse.getStatusCode())
+                    BrowseSupport.errorMessage(slotsResponse.getJson(), slotsResponse.getStatus())
             );
             return;
         }
@@ -94,6 +97,7 @@ public class SlotServlet extends HttpServlet {
         }
 
         request.setAttribute("doctorId", doctorId);
+        request.setAttribute("selectedDate", date == null ? "" : date);
         request.setAttribute("slotsByDate", slotsByDate);
         request.getRequestDispatcher("/slots.jsp").forward(request, response);
     }
