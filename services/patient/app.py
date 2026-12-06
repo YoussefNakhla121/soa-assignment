@@ -80,7 +80,7 @@ def validate_insurance_plan(plan_code):
         return None, errors.error(400, "BAD_REQUEST", "Invalid insurance plan code")
     try:
         resp = requests.get(
-            f"{config.BILLING_URL}/api/billing/plans/{normalized}", timeout=5
+            f"{config.BILLING_URL}/api/billing/plans/{normalized}", timeout=3
         )
     except requests.RequestException:
         app.logger.exception("Failed to contact Billing service")
@@ -108,9 +108,23 @@ def register_patient():
     password = data.get("password") or ""
     raw_plan = data.get("insurance_plan_code")
 
-    if not name or not email or not phone or not password:
+    if not name:
         return errors.error(
-            400, "BAD_REQUEST", "name, email, phone, and password are required"
+            400, "VALIDATION_ERROR", "Name must not be empty"
+        )
+    if "@" not in email:
+        return errors.error(
+            400, "VALIDATION_ERROR", "Email must contain @"
+        )
+    if len(phone) != 11 or not phone.startswith("01") or not phone.isdigit():
+        return errors.error(
+            400,
+            "VALIDATION_ERROR",
+            "Phone must be 11 digits starting with 01",
+        )
+    if len(password) < 6:
+        return errors.error(
+            400, "VALIDATION_ERROR", "Password must be at least 6 characters"
         )
 
     plan_code = None
@@ -143,7 +157,9 @@ def register_patient():
             row = cursor.fetchone()
             return jsonify(patient_to_json(row)), 201
     except mysql.connector.IntegrityError:
-        return errors.error(409, "CONFLICT", "A patient with that email already exists")
+        return errors.error(
+            409, "EMAIL_EXISTS", "A patient with that email already exists"
+        )
     except mysql.connector.Error:
         app.logger.exception("Database error during patient registration")
         return errors.error(500, "INTERNAL_ERROR", "Database error")
@@ -156,7 +172,9 @@ def login_patient():
     password = data.get("password") or ""
 
     if not email or not password:
-        return errors.error(400, "BAD_REQUEST", "email and password are required")
+        return errors.error(
+            400, "VALIDATION_ERROR", "email and password are required"
+        )
 
     try:
         with get_cursor() as (_conn, cursor):
@@ -169,8 +187,13 @@ def login_patient():
             )
             row = cursor.fetchone()
             if row is None or not check_password_hash(row["password_hash"], password):
-                return errors.error(401, "UNAUTHORIZED", "Invalid email or password")
-            return jsonify(patient_to_json(row))
+                return errors.error(
+                    401, "INVALID_CREDENTIALS", "Invalid email or password"
+                )
+            return jsonify({
+                "patient_id": row["patient_id"],
+                "name": row["name"],
+            })
     except mysql.connector.Error:
         app.logger.exception("Database error during login")
         return errors.error(500, "INTERNAL_ERROR", "Database error")
