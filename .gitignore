@@ -9,3 +9,6 @@ build/
 *.class
 .idea/
 .vscode/
+
+services/*/config.py
+webapp/src/main/resources/config.properties

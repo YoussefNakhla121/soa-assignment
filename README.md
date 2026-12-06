@@ -6,10 +6,10 @@ IS434 Service-Oriented Architecture project. The project uses MySQL Connector/Py
 
 | Member | Name | ID | Responsibility |
 |---|---|---|---|
-| Member 1 | [Name] | [ID] | Database, Doctor & Schedule Service (`:5002`) |
-| Member 2 | [Name] | [ID] | Patient Service (`:5004`), Billing Service (`:5003`) |
-| Member 3 | [Name] | [ID] | Tomcat webapp core, ApiClient, session/authentication, register and login |
-| Member 4 | [Name] | [ID] | Repository/service skeletons, browse doctors and available slots |
+| Member 1 | [Youssef Adel] | [20230500] | Database, Doctor & Schedule Service (`:5002`) |
+| Member 2 | [Mahmoud Adel] | [20230617] | Patient Service (`:5004`), Billing Service (`:5003`) |
+| Member 3 | [Moaaz Ahmed] | [20230408] | Tomcat webapp core, ApiClient, session/authentication, register and login |
+| Member 4 | [Ali Atef] | [20230236] | Repository/service skeletons, browse doctors and available slots |
 
 Replace the name and ID placeholders with the team's details.
 
@@ -51,13 +51,13 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Run the commands from that service's directory. The Appointment and Notification skeletons, and the Doctor service, include `requirements.txt`. The existing Patient and Billing directories currently do not; until their owners add manifests, install their current dependencies directly:
+Run the commands from that service's directory. The Appointment, Doctor, Notification, and Patient services include `requirements.txt`. Billing does not yet include a manifest; install its current dependencies directly:
 
 ```powershell
-python -m pip install flask mysql-connector-python requests
+python -m pip install flask mysql-connector-python
 ```
 
-Patient uses Flask, MySQL Connector/Python, and Requests. Billing uses Flask and MySQL Connector/Python. Start Billing, Doctor, Patient, Appointment, and Notification in separate terminals as required by the features being tested. The Appointment and Notification `/health` endpoints do not require a live database connection.
+Patient uses Flask, MySQL Connector/Python, and Requests, as listed in its manifest. Billing uses Flask and MySQL Connector/Python. Start Billing, Doctor, Patient, Appointment, and Notification in separate terminals as required by the features being tested. The Appointment and Notification `/health` endpoints do not require a live database connection.
 
 ## Deploy the webapp
 
