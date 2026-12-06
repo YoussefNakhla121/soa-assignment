@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "MediBook Health Checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "appointment_url", "value": "http://localhost:5001" },
+    { "key": "doctor_url", "value": "http://localhost:5002" },
+    { "key": "billing_url", "value": "http://localhost:5003" },
+    { "key": "patient_url", "value": "http://localhost:5004" },
+    { "key": "notification_url", "value": "http://localhost:5005" }
+  ],
+  "item": [
+    {
+      "name": "Health checks",
+      "item": [
+        {
+          "name": "Appointment /health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{appointment_url}}/health",
+              "host": ["{{appointment_url}}"],
+              "path": ["health"]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 and status UP', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json().status).to.eql('UP');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "Doctor /health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{doctor_url}}/health",
+              "host": ["{{doctor_url}}"],
+              "path": ["health"]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 and status UP', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json().status).to.eql('UP');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "Billing /health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{billing_url}}/health",
+              "host": ["{{billing_url}}"],
+              "path": ["health"]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 and status UP', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json().status).to.eql('UP');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "Patient /health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{patient_url}}/health",
+              "host": ["{{patient_url}}"],
+              "path": ["health"]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 and status UP', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json().status).to.eql('UP');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "Notification /health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{notification_url}}/health",
+              "host": ["{{notification_url}}"],
+              "path": ["health"]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 and status UP', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json().status).to.eql('UP');",
+            "});"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "Error handling",
+      "item": [
+        {
+          "name": "Appointment unknown route returns JSON 404",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{appointment_url}}/unknown",
+              "host": ["{{appointment_url}}"],
+              "path": ["unknown"]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404 JSON NOT_FOUND', function () {",
+            "  pm.response.to.have.status(404);",
+            "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+            "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+            "});"
+          ] } }]
+        }
+      ]
+    }
+  ]
+}
