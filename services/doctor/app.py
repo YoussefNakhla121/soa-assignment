@@ -3,6 +3,7 @@ from datetime import datetime
 
 import mysql.connector
 from flask import Flask, jsonify, request
+from werkzeug.exceptions import HTTPException
 
 import config
 import errors
@@ -25,7 +26,7 @@ def get_cursor():
     conn = get_db()
     cursor = None
     try:
-        cursor = conn.cursor(dictionary=True)
+        cursor = conn.cursor(dictionary=True, buffered=True)
         yield conn, cursor
     finally:
         try:
@@ -61,6 +62,12 @@ def get_slot(cursor, slot_id):
         (slot_id,),
     )
     return cursor.fetchone()
+
+
+@app.errorhandler(HTTPException)
+def handle_http_exception(e):
+    code_map = {400: "BAD_REQUEST", 404: "NOT_FOUND", 405: "METHOD_NOT_ALLOWED"}
+    return errors.error(e.code, code_map.get(e.code, "HTTP_ERROR"), e.description)
 
 
 @app.errorhandler(404)
@@ -100,6 +107,7 @@ def list_doctors():
                 )
             return jsonify([doctor_to_json(row) for row in cursor.fetchall()])
     except mysql.connector.Error:
+        app.logger.exception("Database error")
         return errors.error(500, "INTERNAL_ERROR", "Database error")
 
 
@@ -118,6 +126,7 @@ def get_doctor(doctor_id):
                 )
             return jsonify(doctor_to_json(doctor))
     except mysql.connector.Error:
+        app.logger.exception("Database error")
         return errors.error(500, "INTERNAL_ERROR", "Database error")
 
 
@@ -161,6 +170,7 @@ def list_doctor_slots(doctor_id):
                 )
             return jsonify([slot_to_json(row) for row in cursor.fetchall()])
     except mysql.connector.Error:
+        app.logger.exception("Database error")
         return errors.error(500, "INTERNAL_ERROR", "Database error")
 
 
@@ -173,6 +183,7 @@ def get_slot_by_id(slot_id):
                 return errors.error(404, "NOT_FOUND", f"Slot {slot_id} not found")
             return jsonify(slot_to_json(slot))
     except mysql.connector.Error:
+        app.logger.exception("Database error")
         return errors.error(500, "INTERNAL_ERROR", "Database error")
 
 
@@ -180,7 +191,6 @@ def get_slot_by_id(slot_id):
 def reserve_slot(slot_id):
     try:
         with get_cursor() as (conn, cursor):
-            # The status check and update happen in one statement to prevent double booking.
             cursor.execute(
                 "UPDATE slots SET status='BOOKED' WHERE slot_id=%s AND status='AVAILABLE'",
                 (slot_id,),
@@ -201,6 +211,7 @@ def reserve_slot(slot_id):
             slot = get_slot(cursor, slot_id)
             return jsonify(slot_to_json(slot))
     except mysql.connector.Error:
+        app.logger.exception("Database error")
         return errors.error(500, "INTERNAL_ERROR", "Database error")
 
 
@@ -226,6 +237,7 @@ def release_slot(slot_id):
             slot = get_slot(cursor, slot_id)
             return jsonify(slot_to_json(slot))
     except mysql.connector.Error:
+        app.logger.exception("Database error")
         return errors.error(500, "INTERNAL_ERROR", "Database error")
 
 
