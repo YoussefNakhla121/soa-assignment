@@ -74,7 +74,3 @@ CREATE TABLE notification_log (
   message TEXT NOT NULL,
   sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
-CREATE USER IF NOT EXISTS 'clinic_user'@'localhost' IDENTIFIED BY 'medibook_pass';
-GRANT SELECT, INSERT, UPDATE ON clinic_system.* TO 'clinic_user'@'localhost';
-FLUSH PRIVILEGES;

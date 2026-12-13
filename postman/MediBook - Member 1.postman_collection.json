@@ -1,0 +1,222 @@
+{
+  "info": {
+    "name": "MediBook - Member 1 (Appointment Reads and Notifications)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "appointment_url", "value": "http://localhost:5001" },
+    { "key": "notification_url", "value": "http://localhost:5005" },
+    { "key": "appointment_id", "value": "1" },
+    { "key": "missing_appointment_id", "value": "999999" },
+    { "key": "patient_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Appointment GET endpoints",
+      "item": [
+        {
+          "name": "GET appointment by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{appointment_url}}/api/appointments/{{appointment_id}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 and appointment fields are present', function () {",
+            "  pm.response.to.have.status(200);",
+            "  const body = pm.response.json();",
+            "  pm.expect(body).to.have.all.keys('appointment_id', 'patient_id', 'doctor_id', 'slot_id', 'reason', 'status', 'created_at');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "GET unknown appointment",
+          "request": {
+            "method": "GET",
+            "url": "{{appointment_url}}/api/appointments/{{missing_appointment_id}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404 JSON NOT_FOUND', function () {",
+            "  pm.response.to.have.status(404);",
+            "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "GET appointments for patient",
+          "request": {
+            "method": "GET",
+            "url": "{{appointment_url}}/api/appointments?patient_id={{patient_id}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 appointment array', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json()).to.be.an('array');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "GET appointments without patient_id",
+          "request": {
+            "method": "GET",
+            "url": "{{appointment_url}}/api/appointments"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 VALIDATION_ERROR', function () {",
+            "  pm.response.to.have.status(400);",
+            "  pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "GET appointments with invalid patient_id",
+          "request": {
+            "method": "GET",
+            "url": "{{appointment_url}}/api/appointments?patient_id=0"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 VALIDATION_ERROR', function () {",
+            "  pm.response.to.have.status(400);",
+            "  pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR');",
+            "});"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "Notification endpoints",
+      "item": [
+        {
+          "name": "POST send CONFIRMED",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointment_id\": {{appointment_id}},\n  \"type\": \"CONFIRMED\"\n}" },
+            "url": "{{notification_url}}/api/notifications/send"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('201 and two notifications logged', function () {",
+            "  pm.response.to.have.status(201);",
+            "  pm.expect(pm.response.json().logged).to.eql(2);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "POST send CANCELLED",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointment_id\": {{appointment_id}},\n  \"type\": \"CANCELLED\"\n}" },
+            "url": "{{notification_url}}/api/notifications/send"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('201 and two notifications logged', function () {",
+            "  pm.response.to.have.status(201);",
+            "  pm.expect(pm.response.json().logged).to.eql(2);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "POST send COMPLETED",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointment_id\": {{appointment_id}},\n  \"type\": \"COMPLETED\"\n}" },
+            "url": "{{notification_url}}/api/notifications/send"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('201 and two notifications logged', function () {",
+            "  pm.response.to.have.status(201);",
+            "  pm.expect(pm.response.json().logged).to.eql(2);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "POST send RESCHEDULED",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointment_id\": {{appointment_id}},\n  \"type\": \"RESCHEDULED\"\n}" },
+            "url": "{{notification_url}}/api/notifications/send"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('201 and two notifications logged', function () {",
+            "  pm.response.to.have.status(201);",
+            "  pm.expect(pm.response.json().logged).to.eql(2);",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "POST send invalid type",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointment_id\": {{appointment_id}},\n  \"type\": \"UNKNOWN\"\n}" },
+            "url": "{{notification_url}}/api/notifications/send"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 VALIDATION_ERROR', function () {",
+            "  pm.response.to.have.status(400);",
+            "  pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "POST send without appointment_id",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"type\": \"CANCELLED\"\n}" },
+            "url": "{{notification_url}}/api/notifications/send"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 VALIDATION_ERROR', function () {",
+            "  pm.response.to.have.status(400);",
+            "  pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "POST send for unknown appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointment_id\": {{missing_appointment_id}},\n  \"type\": \"CANCELLED\"\n}" },
+            "url": "{{notification_url}}/api/notifications/send"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404 JSON NOT_FOUND', function () {",
+            "  pm.response.to.have.status(404);",
+            "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "GET notifications for patient",
+          "request": {
+            "method": "GET",
+            "url": "{{notification_url}}/api/notifications?patient_id={{patient_id}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 notification array', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json()).to.be.an('array');",
+            "});"
+          ] } }]
+        },
+        {
+          "name": "GET notifications without patient_id",
+          "request": {
+            "method": "GET",
+            "url": "{{notification_url}}/api/notifications"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 VALIDATION_ERROR', function () {",
+            "  pm.response.to.have.status(400);",
+            "  pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR');",
+            "});"
+          ] } }]
+        }
+      ]
+    }
+  ]
+}

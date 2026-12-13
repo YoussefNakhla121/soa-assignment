@@ -2,8 +2,10 @@ from flask import Flask, jsonify
 
 import config
 import errors
+from read_routes import read_bp
 
 app = Flask(__name__)
+app.register_blueprint(read_bp)
 
 
 @app.errorhandler(404)

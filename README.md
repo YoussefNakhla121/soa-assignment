@@ -28,7 +28,7 @@ In MySQL, run these scripts in order:
 1. `database/schema.sql`
 2. `database/sample_data.sql`
 
-The schema creates `clinic_system`, the `clinic_user` account, and the required grant. The Doctor service's existing `config.py` currently uses a different database user; see the integration note below.
+The schema creates `clinic_system`. All services connect as MySQL `root` with password `nodecomplete`; ensure the local MySQL root account uses this password before starting the services.
 
 ## Run the services
 
@@ -67,13 +67,13 @@ The webapp's `config.properties` must be on the classpath and contain `PATIENT_S
 
 ## Postman
 
-Import `postman/health.postman_collection.json` and `postman/doctor.postman_collection.json` into Postman. The health collection checks all five `/health` endpoints and verifies a JSON 404 for an unknown Appointment route.
+Import `postman/health.postman_collection.json`, `postman/doctor.postman_collection.json`, and `postman/MediBook - Member 1.postman_collection.json` into Postman. Set the Member 1 collection's `appointment_id` and `patient_id` variables to records available in your database. The health collection checks all five `/health` endpoints and verifies a JSON 404 for an unknown Appointment route.
 
 ## Integration notes
 
 - The existing Doctor, Patient, and Billing `errors.py` files contain the same shared `error(status, code, message)` helper.
 - Existing configuration conventions use `SERVICE_PORT`; the new services follow that naming.
 - The new service configurations use team number `33`, matching the current Doctor, Patient, and Billing configs. Update the team number consistently if the team changes it.
-- The existing Doctor configuration uses `root` with a different password, while Patient and Billing use `clinic_user` / `medibook_pass`. Confirm that Doctor's credentials match the local MySQL setup before starting it.
+- All service configurations use `root` / `nodecomplete`.
 - The shared `ApiClient` reads service URLs from `config.properties` and preserves JSON array responses used by the Doctor and slot listings.
 - The error page displays the request attribute `errorMessage` using escaped output.
