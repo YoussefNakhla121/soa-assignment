@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "MediBook - Member 4 Appointment Booking",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "appointment_url", "value": "http://localhost:5001" },
+    { "key": "doctor_url", "value": "http://localhost:5002" },
+    { "key": "patient_id", "value": "1" },
+    { "key": "doctor_id", "value": "1" },
+    { "key": "slot_id", "value": "2" },
+    { "key": "appointment_id", "value": "" },
+    { "key": "wrong_doctor_id", "value": "2" },
+    { "key": "unknown_patient_id", "value": "999999" },
+    { "key": "unknown_slot_id", "value": "999999" }
+  ],
+  "item": [
+    {
+      "name": "POST book appointment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_id\": {{patient_id}},\n  \"doctor_id\": {{doctor_id}},\n  \"slot_id\": {{slot_id}},\n  \"reason\": \"Chest pain\"\n}"
+        },
+        "url": "{{appointment_url}}/api/appointments/book"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 and exact booking response fields', function () {",
+              "  pm.response.to.have.status(201);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body).to.have.all.keys('appointment_id', 'status', 'doctor', 'slot', 'invoice', 'notification');",
+              "  pm.expect(body.doctor).to.have.all.keys('doctor_id', 'name', 'room');",
+              "  pm.expect(body.slot).to.have.all.keys('slot_id', 'slot_date', 'start_time');",
+              "  pm.expect(body.invoice).to.have.all.keys('total', 'insurance_covered', 'booking_fee');",
+              "  pm.expect(body.status).to.eql('CONFIRMED');",
+              "  pm.collectionVariables.set('appointment_id', body.appointment_id);",
+              "  pm.collectionVariables.set('slot_id', body.slot.slot_id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST book without a required field",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_id\": {{patient_id}},\n  \"doctor_id\": {{doctor_id}},\n  \"reason\": \"Chest pain\"\n}"
+        },
+        "url": "{{appointment_url}}/api/appointments/book"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 VALIDATION_ERROR', function () {",
+              "  pm.response.to.have.status(400);",
+              "  pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST book slot belonging to another doctor",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_id\": {{patient_id}},\n  \"doctor_id\": {{wrong_doctor_id}},\n  \"slot_id\": {{slot_id}},\n  \"reason\": \"Chest pain\"\n}"
+        },
+        "url": "{{appointment_url}}/api/appointments/book"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 VALIDATION_ERROR', function () {",
+              "  pm.response.to.have.status(400);",
+              "  pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST book for unknown patient",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_id\": {{unknown_patient_id}},\n  \"doctor_id\": {{doctor_id}},\n  \"slot_id\": {{slot_id}},\n  \"reason\": \"Chest pain\"\n}"
+        },
+        "url": "{{appointment_url}}/api/appointments/book"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('404 NOT_FOUND', function () {",
+              "  pm.response.to.have.status(404);",
+              "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST book unknown slot",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_id\": {{patient_id}},\n  \"doctor_id\": {{doctor_id}},\n  \"slot_id\": {{unknown_slot_id}},\n  \"reason\": \"Chest pain\"\n}"
+        },
+        "url": "{{appointment_url}}/api/appointments/book"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('404 NOT_FOUND', function () {",
+              "  pm.response.to.have.status(404);",
+              "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST book same slot again",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_id\": {{patient_id}},\n  \"doctor_id\": {{doctor_id}},\n  \"slot_id\": {{slot_id}},\n  \"reason\": \"Chest pain\"\n}"
+        },
+        "url": "{{appointment_url}}/api/appointments/book"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409 SLOT_NOT_AVAILABLE', function () {",
+              "  pm.response.to.have.status(409);",
+              "  pm.expect(pm.response.json().error.code).to.eql('SLOT_NOT_AVAILABLE');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT release booked slot for reruns",
+      "request": {
+        "method": "PUT",
+        "url": "{{doctor_url}}/api/slots/{{slot_id}}/release"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 slot released', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
