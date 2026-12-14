@@ -312,10 +312,10 @@ def send_notification():
         app.logger.exception("Database error logging notifications")
         return errors.error(500, "INTERNAL_ERROR", "Database error")
 
-    print(f"EMAIL TO: {details['patient_email']}")
-    print(f"Subject: {subject}")
-    print(f"Body: {email_body}")
-    print(f"SMS TO: {details['patient_phone']} | {sms}")
+    print(f"EMAIL TO: {details['patient_email']}", flush=True)
+    print(f"Subject: {subject}", flush=True)
+    print(f"Body: {email_body}", flush=True)
+    print(f"SMS TO: {details['patient_phone']} | {sms}", flush=True)
     return jsonify({"logged": 2}), 201
 
 

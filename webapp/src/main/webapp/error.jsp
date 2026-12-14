@@ -7,5 +7,8 @@
 <h1>Request could not be completed</h1>
 <p><c:out value="${requestScope.errorMessage}" default="An unexpected error occurred"/></p>
 <a href="${pageContext.request.contextPath}/login.jsp">Back to login</a>
+<c:if test="${not empty sessionScope.patient_id}">
+    | <a href="${pageContext.request.contextPath}/doctors">Back to doctors</a>
+</c:if>
 </body>
 </html>

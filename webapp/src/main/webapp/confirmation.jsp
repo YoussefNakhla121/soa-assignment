@@ -13,13 +13,13 @@
     <h1>Appointment Confirmation</h1>
     <c:choose>
         <c:when test="${not empty conf}">
-            <p><strong>Appointment number:</strong> <c:out value="${conf['appointment_number'].asString}"/></p>
-            <p><strong>Doctor:</strong> <c:out value="${conf['doctor'].asString}"/></p>
-            <p><strong>Room:</strong> <c:out value="${conf['room'].asString}"/></p>
-            <p><strong>Date:</strong> <c:out value="${conf['date'].asString}"/></p>
-            <p><strong>Time:</strong> <c:out value="${conf['time'].asString}"/></p>
-            <p><strong>Total to pay:</strong> <c:out value="${conf['total_formatted'].asString}"/></p>
-            <p><strong>Notification status:</strong> <c:out value="${conf['notification'].asString}"/></p>
+            <p><strong>Appointment number:</strong> <c:out value="${conf.appointment_number}"/></p>
+            <p><strong>Doctor:</strong> <c:out value="${conf.doctor}"/></p>
+            <p><strong>Room:</strong> <c:out value="${conf.room}"/></p>
+            <p><strong>Date:</strong> <c:out value="${conf.date}"/></p>
+            <p><strong>Time:</strong> <c:out value="${conf.time}"/></p>
+            <p><strong>Total to pay:</strong> <c:out value="${conf.total_formatted}"/></p>
+            <p><strong>Notification status:</strong> <c:out value="${conf.notification}"/></p>
         </c:when>
         <c:otherwise>
             <p>No active booking confirmation to display.</p>

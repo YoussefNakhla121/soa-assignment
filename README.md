@@ -1,48 +1,57 @@
-# MediBook Phase 1
+# MediBook — Phase 1 & Phase 2
 
-IS434 Service-Oriented Architecture project. The project uses MySQL Connector/Python (`mysql-connector-python`) to access MySQL.
+IS434 Service-Oriented Architecture project (Team 33). All services use MySQL Connector/Python (`mysql-connector-python`) to access MySQL (`clinic_system`), and the frontend is a Java Jakarta EE JSP/Servlet web application deployed on Apache Tomcat 10.
 
 ## Team
 
-| Member | Name | ID | Responsibility |
-|---|---|---|---|
-| Member 1 | [Youssef Adel] | [20230500] | Database, Doctor & Schedule Service (`:5002`) |
-| Member 2 | [Mahmoud Adel] | [20230617] | Patient Service (`:5004`), Billing Service (`:5003`) |
-| Member 3 | [Moaaz Ahmed] | [20230408] | Tomcat webapp core, ApiClient, session/authentication, register and login |
-| Member 4 | [Ali Atef] | [20230236] | Repository/service skeletons, browse doctors and available slots |
-
-Replace the name and ID placeholders with the team's details.
+| Member | Name | ID | Phase 1 | Phase 2 |
+|---|---|---|---|---|
+| Member 1 | Youssef Adel | 20230500 | Database, Doctor & Schedule Service (`:5002`) | Notification Service (`:5005`), Appointment GET endpoints |
+| Member 2 | Mahmoud Adel | 20230617 | Patient Service (`:5004`), Billing Service (`:5003`) | Billing quote, create invoice, get invoice |
+| Member 3 | Moaaz Ahmed | 20230408 | Tomcat webapp core, `ApiClient`, session/auth, register & login | Book button, `QuoteServlet`, `book.jsp`, `BookServlet`, `confirmation.jsp`, Postman merge, README, zip |
+| Member 4 | Ali Atef | 20230236 | Service skeletons, browse doctors & available slots | Appointment `POST /api/appointments/book` with compensation |
 
 ## Prerequisites
 
 - Python 3
-- MySQL
-- Java 11 or later
+- MySQL 8
+- Java 11 or later + Maven 3.x
 - Apache Tomcat 10
 - Postman
 
 ## Database setup
 
-In MySQL, run these scripts in order:
+On an **empty** database only, run these scripts in order:
 
 1. `database/schema.sql`
 2. `database/sample_data.sql`
 
-The schema creates `clinic_system`. All services connect as MySQL `root` with password `nodecomplete`; ensure the local MySQL root account uses this password before starting the services.
+> **Important:** Never re-run `database/schema.sql` on an existing database; it recreates `clinic_system` and deletes registered patients, appointments, invoices, and notification logs.
 
-## Run the services
+All services connect to `clinic_system` on `localhost:3306` as configured in each service's `config.py` (`root` / `nodecomplete`).
 
-Each Flask service is started from its own directory and listens on:
+## Configuration & Team Parameters
 
-| Service | Port | Health endpoint |
-|---|---:|---|
-| Appointment | 5001 | `http://localhost:5001/health` |
-| Doctor | 5002 | `http://localhost:5002/health` |
-| Billing | 5003 | `http://localhost:5003/health` |
-| Patient | 5004 | `http://localhost:5004/health` |
-| Notification | 5005 | `http://localhost:5005/health` |
+Team number `TEAM_NUMBER = 33` is configured in each `services/*/config.py` and in `webapp/src/main/resources/config.properties`:
 
-For each service, create and activate a virtual environment, then install its dependencies and run `app.py`. For the services with a dependency manifest:
+- Clinic name: `MediBook-33`
+- Booking fee: `20 + 33 = 53.00 EGP`
+- Loyalty threshold: `3 + (33 mod 3) = 3` completed visits (`10%` discount)
+- Inter-service HTTP timeout: `TIMEOUT = 3` seconds
+
+## Start Order and Ports
+
+Start all 5 Flask microservices from their own directories (`services/<name>`) before using the web application:
+
+| Start Order | Service | Directory | Port | Health Endpoint | Calls |
+|---:|---|---|---:|---|---|
+| 1 | Doctor & Schedule | `services/doctor` | `5002` | `http://localhost:5002/health` | MySQL only |
+| 2 | Billing | `services/billing` | `5003` | `http://localhost:5003/health` | Doctor (`5002`), Patient (`5004`) |
+| 3 | Patient | `services/patient` | `5004` | `http://localhost:5004/health` | Billing (`5003`) |
+| 4 | Notification | `services/notification` | `5005` | `http://localhost:5005/health` | Appointment (`5001`), Patient (`5004`), Doctor (`5002`), Billing (`5003`) |
+| 5 | Appointment | `services/appointment` | `5001` | `http://localhost:5001/health` | Patient (`5004`), Doctor (`5002`), Billing (`5003`), Notification (`5005`) |
+
+In each service directory:
 
 ```powershell
 python -m venv .venv
@@ -51,29 +60,27 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Run the commands from that service's directory. The Appointment, Doctor, Notification, and Patient services include `requirements.txt`. Billing does not yet include a manifest; install its current dependencies directly:
+All 5 services include `requirements.txt`. Ensure Flask threading remains enabled (default) on Appointment (`:5001`) because Notification (`:5005`) calls `GET /api/appointments/{id}` while `POST /api/appointments/book` is in progress.
 
-```powershell
-python -m pip install flask mysql-connector-python
-```
+## Build and Deploy the Webapp (Tomcat 10)
 
-Patient uses Flask, MySQL Connector/Python, and Requests, as listed in its manifest. Billing uses Flask and MySQL Connector/Python. Start Billing, Doctor, Patient, Appointment, and Notification in separate terminals as required by the features being tested. The Appointment and Notification `/health` endpoints do not require a live database connection.
-
-## Deploy the webapp
-
-Package/deploy the `webapp` as a WAR to Tomcat 10. The web pages are protected by Member 3's session filter; sign in through the webapp before browsing.
-
-The webapp's `config.properties` must be on the classpath and contain `PATIENT_SERVICE_URL`, `DOCTOR_SERVICE_URL`, `BILLING_SERVICE_URL`, and `TEAM_NUMBER`. The JSPs use Jakarta JSTL tags, which are included in the WAR dependencies.
+1. Verify `webapp/src/main/resources/config.properties` contains:
+   - `TEAM_NUMBER=33`
+   - `PATIENT_SERVICE_URL=http://127.0.0.1:5004`
+   - `DOCTOR_SERVICE_URL=http://127.0.0.1:5002`
+   - `BILLING_SERVICE_URL=http://127.0.0.1:5003`
+   - `APPOINTMENT_SERVICE_URL=http://127.0.0.1:5001`
+2. Build the WAR from `webapp/`:
+   ```powershell
+   mvn clean package
+   ```
+3. Copy `webapp/target/medibook.war` into Tomcat 10's `webapps/` folder and start Tomcat (port `8080`).
+4. Open `http://localhost:8080/medibook/login.jsp`, register or log in, browse doctors, view available slots, click **Book**, review the price breakdown, and confirm the booking.
 
 ## Postman
 
-Import `postman/health.postman_collection.json`, `postman/doctor.postman_collection.json`, and `postman/MediBook - Member 1.postman_collection.json` into Postman. Set the Member 1 collection's `appointment_id` and `patient_id` variables to records available in your database. The health collection checks all five `/health` endpoints and verifies a JSON 404 for an unknown Appointment route.
+Import the merged Phase 1 + Phase 2 collection:
 
-## Integration notes
+- `postman/medibook-33.postman_collection.json`
 
-- The existing Doctor, Patient, and Billing `errors.py` files contain the same shared `error(status, code, message)` helper.
-- Existing configuration conventions use `SERVICE_PORT`; the new services follow that naming.
-- The new service configurations use team number `33`, matching the current Doctor, Patient, and Billing configs. Update the team number consistently if the team changes it.
-- All service configurations use `root` / `nodecomplete`.
-- The shared `ApiClient` reads service URLs from `config.properties` and preserves JSON array responses used by the Doctor and slot listings.
-- The error page displays the request attribute `errorMessage` using escaped output.
+Make sure `slot_id` (default `2` for Doctor `1`) is `AVAILABLE` before running the collection; the Appointment booking folder releases `slot_id` at the end so the collection can be re-run cleanly. Individual member collections remain in `postman/` for reference.

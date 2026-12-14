@@ -29,7 +29,7 @@
         <input type="hidden" name="slot_id" value="<c:out value='${slotId}'/>">
 
         <label for="reason">Reason for visit</label>
-        <input id="reason" type="text" name="reason" required>
+        <input id="reason" type="text" name="reason" maxlength="255" required>
 
         <button id="confirmBtn" type="submit">Confirm</button>
     </form>

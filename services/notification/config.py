@@ -6,9 +6,9 @@ DB_NAME = "clinic_system"
 SERVICE_PORT = 5005
 TEAM_NUMBER = 33
 
-APPOINTMENT_URL = "http://localhost:5001"
-PATIENT_URL = "http://localhost:5004"
-DOCTOR_URL = "http://localhost:5002"
-BILLING_URL = "http://localhost:5003"
+APPOINTMENT_URL = "http://127.0.0.1:5001"
+PATIENT_URL = "http://127.0.0.1:5004"
+DOCTOR_URL = "http://127.0.0.1:5002"
+BILLING_URL = "http://127.0.0.1:5003"
 TIMEOUT = 3
 CLINIC_NAME = f"MediBook-{TEAM_NUMBER}"

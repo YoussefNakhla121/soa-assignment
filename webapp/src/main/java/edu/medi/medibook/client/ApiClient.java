@@ -49,6 +49,10 @@ public class ApiClient {
         return CONFIG.getProperty("BILLING_SERVICE_URL");
     }
 
+    public String getAppointmentServiceUrl() {
+        return CONFIG.getProperty("APPOINTMENT_SERVICE_URL");
+    }
+
     public static String errorMessage(JsonObject body) {
         if (body != null && body.has("error")) {
             JsonObject error = body.getAsJsonObject("error");
@@ -62,7 +66,7 @@ public class ApiClient {
     private ApiResponse send(String baseUrl, String path, String method, JsonObject body) {
         HttpRequest.Builder builder = HttpRequest.newBuilder()
                 .uri(URI.create(baseUrl + path))
-                .timeout(Duration.ofSeconds(3))
+                .timeout(Duration.ofSeconds(10))
                 .header("Accept", "application/json");
 
         if ("GET".equals(method)) {

@@ -1,4 +1,5 @@
 from flask import Flask, jsonify
+from werkzeug.exceptions import HTTPException
 
 import config
 import errors
@@ -8,6 +9,12 @@ from read_routes import read_bp
 app = Flask(__name__)
 app.register_blueprint(read_bp)
 app.register_blueprint(book_bp)
+
+
+@app.errorhandler(HTTPException)
+def handle_http_exception(e):
+    code_map = {400: "BAD_REQUEST", 404: "NOT_FOUND", 405: "METHOD_NOT_ALLOWED"}
+    return errors.error(e.code, code_map.get(e.code, "HTTP_ERROR"), e.description)
 
 
 @app.errorhandler(404)
