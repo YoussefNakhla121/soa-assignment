@@ -38,7 +38,10 @@
                     <h2><c:out value="${dateGroup.key}"/></h2>
                     <ul class="slots">
                         <c:forEach items="${dateGroup.value}" var="slot">
-                            <li><c:out value="${slot.startTime}"/></li>
+                            <li>
+                                <c:out value="${slot.startTime}"/>
+                                <a href="<c:url value='/QuoteServlet'><c:param name='doctor_id' value='${doctorId}'/><c:param name='slot_id' value='${slot.slotId}'/></c:url>">Book</a>
+                            </li>
                         </c:forEach>
                     </ul>
                 </section>
