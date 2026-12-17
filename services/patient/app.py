@@ -219,6 +219,57 @@ def get_patient(patient_id):
         return errors.error(500, "INTERNAL_ERROR", "Database error")
 
 
+@app.get("/api/patients/<int:patient_id>/appointments")
+def get_patient_appointments(patient_id):
+    try:
+        with get_cursor() as (_conn, cursor):
+            cursor.execute(
+                """
+                SELECT patient_id, name, email, phone, insurance_plan_code, completed_visits
+                FROM patients WHERE patient_id = %s
+                """,
+                (patient_id,),
+            )
+            row = cursor.fetchone()
+            if row is None:
+                return errors.error(404, "NOT_FOUND", "Patient not found")
+    except mysql.connector.Error:
+        app.logger.exception("Database error fetching patient")
+        return errors.error(500, "INTERNAL_ERROR", "Database error")
+
+    try:
+        response = requests.get(
+            f"{config.APPOINTMENT_URL}/api/appointments",
+            params={"patient_id": patient_id},
+            timeout=3,
+        )
+    except requests.RequestException:
+        app.logger.exception("Failed to contact Appointment service")
+        return errors.error(
+            503, "SERVICE_UNAVAILABLE", "Appointment service unreachable"
+        )
+
+    if response.status_code != 200:
+        return errors.error(
+            503, "SERVICE_UNAVAILABLE", "Appointment service unavailable"
+        )
+
+    try:
+        appointments = response.json()
+    except ValueError:
+        return errors.error(
+            503, "SERVICE_UNAVAILABLE", "Invalid response from Appointment service"
+        )
+    if not isinstance(appointments, list):
+        return errors.error(
+            503, "SERVICE_UNAVAILABLE", "Invalid response from Appointment service"
+        )
+
+    result = patient_to_json(row)
+    result["appointments"] = appointments
+    return jsonify(result)
+
+
 @app.put("/api/patients/<int:patient_id>/visits")
 def increment_visits(patient_id):
     try:

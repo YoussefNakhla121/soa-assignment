@@ -5,4 +5,5 @@ DB_PASSWORD = "nodecomplete"
 DB_NAME = "clinic_system"
 SERVICE_PORT = 5004
 BILLING_URL = "http://127.0.0.1:5003"
+APPOINTMENT_URL = "http://127.0.0.1:5001"
 TEAM_NUMBER = 33
