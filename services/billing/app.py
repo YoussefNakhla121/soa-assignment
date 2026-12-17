@@ -350,5 +350,66 @@ def get_invoice(appointment_id):
         return errors.error(500, "INTERNAL_ERROR", "Database error")
 
 
+@app.put("/api/billing/invoices/<int:appointment_id>/cancel")
+def cancel_invoice(appointment_id):
+    try:
+        with get_cursor() as (conn, cursor):
+            # The conditional update lets only one concurrent request cancel an issued invoice.
+            cursor.execute(
+                """
+                UPDATE invoices
+                SET status = 'CANCELLED'
+                WHERE appointment_id = %s AND status = 'ISSUED'
+                """,
+                (appointment_id,),
+            )
+            conn.commit()
+            if cursor.rowcount == 0:
+                cursor.execute(
+                    """
+                    SELECT invoice_id, appointment_id, patient_id,
+                           consultation_fee, loyalty_discount,
+                           insurance_covered, booking_fee, total, status
+                    FROM invoices
+                    WHERE appointment_id = %s
+                    """,
+                    (appointment_id,),
+                )
+                invoice = cursor.fetchone()
+                if invoice is None:
+                    return errors.error(
+                        404,
+                        "NOT_FOUND",
+                        f"Invoice for appointment {appointment_id} not found",
+                    )
+                return errors.error(
+                    409,
+                    "INVALID_STATUS",
+                    f"Invoice for appointment {appointment_id} is already cancelled",
+                )
+
+            cursor.execute(
+                """
+                SELECT invoice_id, appointment_id, patient_id,
+                       consultation_fee, loyalty_discount,
+                       insurance_covered, booking_fee, total, status
+                FROM invoices
+                WHERE appointment_id = %s
+                """,
+                (appointment_id,),
+            )
+            invoice = cursor.fetchone()
+            if invoice is None:
+                return errors.error(
+                    404,
+                    "NOT_FOUND",
+                    f"Invoice for appointment {appointment_id} not found",
+                )
+            return jsonify(invoice_to_json(invoice))
+    except mysql.connector.Error:
+        app.logger.exception("Database error cancelling invoice")
+        return errors.error(500, "INTERNAL_ERROR", "Database error")
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=config.SERVICE_PORT, debug=False)
