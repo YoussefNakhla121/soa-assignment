@@ -16,6 +16,7 @@
     </style>
 </head>
 <body>
+<%@ include file="/WEB-INF/navigation.jspf" %>
 <main>
     <h1>Available appointment slots</h1>
     <p class="muted">Doctor <c:out value="${doctorId}"/></p>

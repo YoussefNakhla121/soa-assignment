@@ -1,0 +1,784 @@
+18-Dec-2026 16:34:16.246 SEVERE [main] org.apache.catalina.startup.Catalina.stopServer Could not contact [localhost:8005] (base port [8005] and offset [0]). Tomcat may not be running.
+18-Dec-2026 16:34:16.250 SEVERE [main] org.apache.catalina.startup.Catalina.stopServer Error stopping Catalina
+	java.net.ConnectException: Connection refused: connect
+		at java.base/sun.nio.ch.Net.connect0(Native Method)
+		at java.base/sun.nio.ch.Net.connect(Net.java:591)
+		at java.base/sun.nio.ch.Net.connect(Net.java:580)
+		at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:593)
+		at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351)
+		at java.base/java.net.Socket.connect(Socket.java:633)
+		at java.base/java.net.Socket.connect(Socket.java:583)
+		at java.base/java.net.Socket.<init>(Socket.java:507)
+		at java.base/java.net.Socket.<init>(Socket.java:287)
+		at org.apache.catalina.startup.Catalina.stopServer(Catalina.java:653)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		at org.apache.catalina.startup.Bootstrap.stopServer(Bootstrap.java:393)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:478)
+18-Dec-2026 16:34:19.059 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.30
+18-Dec-2026 16:34:19.070 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 13 2024 20:26:16 UTC
+18-Dec-2026 16:34:19.070 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.30.0
+18-Dec-2026 16:34:19.070 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+18-Dec-2026 16:34:19.070 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+18-Dec-2026 16:34:19.070 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+18-Dec-2026 16:34:19.071 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+18-Dec-2026 16:34:19.071 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+18-Dec-2026 16:34:19.071 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+18-Dec-2026 16:34:19.071 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:34:19.071 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:34:19.085 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\conf\logging.properties
+18-Dec-2026 16:34:19.085 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+18-Dec-2026 16:34:19.085 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+18-Dec-2026 16:34:19.085 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+18-Dec-2026 16:34:19.085 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+18-Dec-2026 16:34:19.085 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+18-Dec-2026 16:34:19.085 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+18-Dec-2026 16:34:19.087 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+18-Dec-2026 16:34:19.087 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+18-Dec-2026 16:34:19.087 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:34:19.087 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:34:19.087 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\temp
+18-Dec-2026 16:34:19.200 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+18-Dec-2026 16:34:19.264 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+18-Dec-2026 16:34:19.527 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:34:19.552 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [699] milliseconds
+18-Dec-2026 16:34:19.607 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+18-Dec-2026 16:34:19.608 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.30]
+18-Dec-2026 16:34:19.621 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+18-Dec-2026 16:34:19.674 INFO [main] org.apache.catalina.startup.ExpandWar.expand An expanded directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook] was found with a last modified time that did not match the associated WAR. It will be deleted.
+18-Dec-2026 16:34:20.778 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+18-Dec-2026 16:34:20.917 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war] has finished in [1,296] ms
+18-Dec-2026 16:34:20.917 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs]
+18-Dec-2026 16:34:21.049 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs] has finished in [132] ms
+18-Dec-2026 16:34:21.049 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples]
+18-Dec-2026 16:34:21.508 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+18-Dec-2026 16:34:21.508 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/examples] startup failed due to previous errors
+18-Dec-2026 16:34:21.522 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples] has finished in [473] ms
+18-Dec-2026 16:34:21.522 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager]
+18-Dec-2026 16:34:21.559 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager] has finished in [36] ms
+18-Dec-2026 16:34:21.559 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager]
+18-Dec-2026 16:34:21.586 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager] has finished in [26] ms
+18-Dec-2026 16:34:21.586 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT]
+18-Dec-2026 16:34:21.614 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT] has finished in [28] ms
+18-Dec-2026 16:34:21.614 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:34:21.671 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [2119] milliseconds
+18-Dec-2026 16:41:28.202 INFO [main] org.apache.catalina.core.StandardServer.await A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+18-Dec-2026 16:41:28.203 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:41:28.354 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+18-Dec-2026 16:41:28.363 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:41:28.379 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:41:30.883 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.30
+18-Dec-2026 16:41:30.887 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 13 2024 20:26:16 UTC
+18-Dec-2026 16:41:30.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.30.0
+18-Dec-2026 16:41:30.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+18-Dec-2026 16:41:30.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+18-Dec-2026 16:41:30.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+18-Dec-2026 16:41:30.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+18-Dec-2026 16:41:30.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+18-Dec-2026 16:41:30.889 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+18-Dec-2026 16:41:30.889 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:41:30.889 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:41:30.904 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\conf\logging.properties
+18-Dec-2026 16:41:30.904 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+18-Dec-2026 16:41:30.904 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+18-Dec-2026 16:41:30.904 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+18-Dec-2026 16:41:30.904 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+18-Dec-2026 16:41:30.905 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+18-Dec-2026 16:41:30.905 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+18-Dec-2026 16:41:30.905 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+18-Dec-2026 16:41:30.905 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+18-Dec-2026 16:41:30.905 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:41:30.905 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:41:30.905 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\temp
+18-Dec-2026 16:41:30.932 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+18-Dec-2026 16:41:30.946 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+18-Dec-2026 16:41:31.182 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:41:31.226 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [484] milliseconds
+18-Dec-2026 16:41:31.291 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+18-Dec-2026 16:41:31.291 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.30]
+18-Dec-2026 16:41:31.325 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+18-Dec-2026 16:41:31.357 INFO [main] org.apache.catalina.startup.ExpandWar.expand An expanded directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook] was found with a last modified time that did not match the associated WAR. It will be deleted.
+18-Dec-2026 16:41:31.368 SEVERE [main] org.apache.catalina.startup.ContextConfig.beforeStart Exception fixing docBase for context [/medibook]
+	java.io.FileNotFoundException: D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook\classes\edu (The system cannot find the path specified)
+		at java.base/java.io.FileOutputStream.open0(Native Method)
+		at java.base/java.io.FileOutputStream.open(FileOutputStream.java:293)
+		at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:235)
+		at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:184)
+		at org.apache.catalina.startup.ExpandWar.expand(ExpandWar.java:379)
+		at org.apache.catalina.startup.ExpandWar.expand(ExpandWar.java:153)
+		at org.apache.catalina.startup.ContextConfig.fixDocBase(ContextConfig.java:801)
+		at org.apache.catalina.startup.ContextConfig.beforeStart(ContextConfig.java:937)
+		at org.apache.catalina.startup.ContextConfig.lifecycleEvent(ContextConfig.java:292)
+		at org.apache.catalina.util.LifecycleBase.fireLifecycleEvent(LifecycleBase.java:109)
+		at org.apache.catalina.util.LifecycleBase.setStateInternal(LifecycleBase.java:385)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:163)
+		at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:599)
+		at org.apache.catalina.core.ContainerBase.addChild(ContainerBase.java:571)
+		at org.apache.catalina.core.StandardHost.addChild(StandardHost.java:654)
+		at org.apache.catalina.startup.HostConfig.deployWAR(HostConfig.java:969)
+		at org.apache.catalina.startup.HostConfig$DeployWar.run(HostConfig.java:1911)
+		at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+		at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+		at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
+		at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:123)
+		at org.apache.catalina.startup.HostConfig.deployWARs(HostConfig.java:771)
+		at org.apache.catalina.startup.HostConfig.deployApps(HostConfig.java:423)
+		at org.apache.catalina.startup.HostConfig.start(HostConfig.java:1629)
+		at org.apache.catalina.startup.HostConfig.lifecycleEvent(HostConfig.java:303)
+		at org.apache.catalina.util.LifecycleBase.fireLifecycleEvent(LifecycleBase.java:109)
+		at org.apache.catalina.util.LifecycleBase.setStateInternal(LifecycleBase.java:385)
+		at org.apache.catalina.util.LifecycleBase.setState(LifecycleBase.java:332)
+		at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:776)
+		at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:772)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164)
+		at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1203)
+		at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1193)
+		at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+		at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
+		at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+		at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:749)
+		at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:203)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164)
+		at org.apache.catalina.core.StandardService.startInternal(StandardService.java:415)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164)
+		at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:870)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164)
+		at org.apache.catalina.startup.Catalina.start(Catalina.java:757)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		at org.apache.catalina.startup.Bootstrap.start(Bootstrap.java:345)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:473)
+18-Dec-2026 16:41:31.661 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war] has finished in [336] ms
+18-Dec-2026 16:41:31.662 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs]
+18-Dec-2026 16:41:31.727 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs] has finished in [65] ms
+18-Dec-2026 16:41:31.727 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples]
+18-Dec-2026 16:41:32.212 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+18-Dec-2026 16:41:32.213 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/examples] startup failed due to previous errors
+18-Dec-2026 16:41:32.222 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples] has finished in [495] ms
+18-Dec-2026 16:41:32.222 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager]
+18-Dec-2026 16:41:32.251 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager] has finished in [29] ms
+18-Dec-2026 16:41:32.251 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager]
+18-Dec-2026 16:41:32.276 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager] has finished in [25] ms
+18-Dec-2026 16:41:32.276 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT]
+18-Dec-2026 16:41:32.298 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT] has finished in [21] ms
+18-Dec-2026 16:41:32.301 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:41:32.358 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [1132] milliseconds
+18-Dec-2026 16:44:17.482 INFO [main] org.apache.catalina.core.StandardServer.await A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+18-Dec-2026 16:44:17.482 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:44:17.635 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+18-Dec-2026 16:44:17.644 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:44:17.650 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:44:22.308 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.30
+18-Dec-2026 16:44:22.312 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 13 2024 20:26:16 UTC
+18-Dec-2026 16:44:22.312 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.30.0
+18-Dec-2026 16:44:22.313 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+18-Dec-2026 16:44:22.313 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+18-Dec-2026 16:44:22.313 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+18-Dec-2026 16:44:22.313 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+18-Dec-2026 16:44:22.313 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+18-Dec-2026 16:44:22.314 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+18-Dec-2026 16:44:22.314 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:44:22.314 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:44:22.331 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\conf\logging.properties
+18-Dec-2026 16:44:22.332 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+18-Dec-2026 16:44:22.332 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+18-Dec-2026 16:44:22.332 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+18-Dec-2026 16:44:22.333 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+18-Dec-2026 16:44:22.333 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+18-Dec-2026 16:44:22.333 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+18-Dec-2026 16:44:22.333 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+18-Dec-2026 16:44:22.333 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+18-Dec-2026 16:44:22.333 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:44:22.333 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:44:22.334 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\temp
+18-Dec-2026 16:44:22.337 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+18-Dec-2026 16:44:22.344 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+18-Dec-2026 16:44:22.521 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:44:22.547 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [393] milliseconds
+18-Dec-2026 16:44:22.579 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+18-Dec-2026 16:44:22.579 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.30]
+18-Dec-2026 16:44:22.602 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+18-Dec-2026 16:44:22.936 SEVERE [main] org.apache.catalina.startup.HostConfig.deployWAR Error deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+	java.lang.IllegalStateException: Error starting child
+		at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:602)
+		at org.apache.catalina.core.ContainerBase.addChild(ContainerBase.java:571)
+		at org.apache.catalina.core.StandardHost.addChild(StandardHost.java:654)
+		at org.apache.catalina.startup.HostConfig.deployWAR(HostConfig.java:969)
+		at org.apache.catalina.startup.HostConfig$DeployWar.run(HostConfig.java:1911)
+		at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+		at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+		at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
+		at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:123)
+		at org.apache.catalina.startup.HostConfig.deployWARs(HostConfig.java:771)
+		at org.apache.catalina.startup.HostConfig.deployApps(HostConfig.java:423)
+		at org.apache.catalina.startup.HostConfig.start(HostConfig.java:1629)
+		at org.apache.catalina.startup.HostConfig.lifecycleEvent(HostConfig.java:303)
+		at org.apache.catalina.util.LifecycleBase.fireLifecycleEvent(LifecycleBase.java:109)
+		at org.apache.catalina.util.LifecycleBase.setStateInternal(LifecycleBase.java:385)
+		at org.apache.catalina.util.LifecycleBase.setState(LifecycleBase.java:332)
+		at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:776)
+		at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:772)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164)
+		at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1203)
+		at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1193)
+		at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+		at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
+		at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+		at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:749)
+		at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:203)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164)
+		at org.apache.catalina.core.StandardService.startInternal(StandardService.java:415)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164)
+		at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:870)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164)
+		at org.apache.catalina.startup.Catalina.start(Catalina.java:757)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		at org.apache.catalina.startup.Bootstrap.start(Bootstrap.java:345)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:473)
+	Caused by: org.apache.catalina.LifecycleException: Failed to start component [StandardEngine[Catalina].StandardHost[localhost].StandardContext[/medibook]]
+		at org.apache.catalina.util.LifecycleBase.handleSubClassException(LifecycleBase.java:402)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:179)
+		at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:599)
+		... 37 more
+	Caused by: java.lang.NoClassDefFoundError: com/google/gson/JsonObject
+		at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
+		at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3404)
+		at java.base/java.lang.Class.getDeclaredMethods(Class.java:2506)
+		at org.apache.catalina.util.Introspection.getDeclaredMethods(Introspection.java:114)
+		at org.apache.catalina.startup.WebAnnotationSet.loadMethodsAnnotation(WebAnnotationSet.java:213)
+		at org.apache.catalina.startup.WebAnnotationSet.loadApplicationServletAnnotations(WebAnnotationSet.java:137)
+		at org.apache.catalina.startup.WebAnnotationSet.loadApplicationAnnotations(WebAnnotationSet.java:68)
+		at org.apache.catalina.startup.ContextConfig.applicationAnnotationsConfig(ContextConfig.java:319)
+		at org.apache.catalina.startup.ContextConfig.configureStart(ContextConfig.java:964)
+		at org.apache.catalina.startup.ContextConfig.lifecycleEvent(ContextConfig.java:290)
+		at org.apache.catalina.util.LifecycleBase.fireLifecycleEvent(LifecycleBase.java:109)
+		at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4328)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164)
+		... 38 more
+	Caused by: java.lang.ClassNotFoundException: com.google.gson.JsonObject
+		at org.apache.catalina.loader.WebappClassLoaderBase.loadClass(WebappClassLoaderBase.java:1332)
+		at org.apache.catalina.loader.WebappClassLoaderBase.loadClass(WebappClassLoaderBase.java:1144)
+		... 51 more
+18-Dec-2026 16:44:22.939 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war] has finished in [336] ms
+18-Dec-2026 16:44:22.941 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs]
+18-Dec-2026 16:44:23.118 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs] has finished in [177] ms
+18-Dec-2026 16:44:23.119 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples]
+18-Dec-2026 16:44:23.371 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+18-Dec-2026 16:44:23.372 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/examples] startup failed due to previous errors
+18-Dec-2026 16:44:23.380 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples] has finished in [262] ms
+18-Dec-2026 16:44:23.381 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager]
+18-Dec-2026 16:44:23.412 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager] has finished in [30] ms
+18-Dec-2026 16:44:23.412 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager]
+18-Dec-2026 16:44:23.439 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager] has finished in [27] ms
+18-Dec-2026 16:44:23.440 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT]
+18-Dec-2026 16:44:23.458 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT] has finished in [18] ms
+18-Dec-2026 16:44:23.462 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:44:23.522 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [974] milliseconds
+18-Dec-2026 16:46:15.879 INFO [main] org.apache.catalina.core.StandardServer.await A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+18-Dec-2026 16:46:15.880 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:46:16.044 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+18-Dec-2026 16:46:16.052 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:46:16.056 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:46:19.824 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.30
+18-Dec-2026 16:46:19.828 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 13 2024 20:26:16 UTC
+18-Dec-2026 16:46:19.829 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.30.0
+18-Dec-2026 16:46:19.829 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+18-Dec-2026 16:46:19.829 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+18-Dec-2026 16:46:19.829 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+18-Dec-2026 16:46:19.829 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+18-Dec-2026 16:46:19.829 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+18-Dec-2026 16:46:19.829 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+18-Dec-2026 16:46:19.830 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:46:19.830 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:46:19.839 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\conf\logging.properties
+18-Dec-2026 16:46:19.839 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+18-Dec-2026 16:46:19.839 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+18-Dec-2026 16:46:19.840 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+18-Dec-2026 16:46:19.840 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+18-Dec-2026 16:46:19.840 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+18-Dec-2026 16:46:19.840 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+18-Dec-2026 16:46:19.840 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+18-Dec-2026 16:46:19.840 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+18-Dec-2026 16:46:19.840 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:46:19.841 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:46:19.841 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\temp
+18-Dec-2026 16:46:19.844 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+18-Dec-2026 16:46:19.849 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+18-Dec-2026 16:46:20.036 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:46:20.069 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [435] milliseconds
+18-Dec-2026 16:46:20.117 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+18-Dec-2026 16:46:20.117 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.30]
+18-Dec-2026 16:46:20.153 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+18-Dec-2026 16:46:20.667 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+18-Dec-2026 16:46:20.795 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war] has finished in [642] ms
+18-Dec-2026 16:46:20.796 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs]
+18-Dec-2026 16:46:20.848 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs] has finished in [51] ms
+18-Dec-2026 16:46:20.848 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples]
+18-Dec-2026 16:46:21.035 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+18-Dec-2026 16:46:21.036 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/examples] startup failed due to previous errors
+18-Dec-2026 16:46:21.047 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples] has finished in [199] ms
+18-Dec-2026 16:46:21.047 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager]
+18-Dec-2026 16:46:21.083 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager] has finished in [35] ms
+18-Dec-2026 16:46:21.083 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager]
+18-Dec-2026 16:46:21.114 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager] has finished in [31] ms
+18-Dec-2026 16:46:21.115 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT]
+18-Dec-2026 16:46:21.141 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT] has finished in [26] ms
+18-Dec-2026 16:46:21.147 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:46:21.209 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [1140] milliseconds
+18-Dec-2026 16:50:05.903 INFO [main] org.apache.catalina.core.StandardServer.await A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+18-Dec-2026 16:50:05.904 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:50:06.073 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+18-Dec-2026 16:50:06.079 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-1-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 16:50:06.085 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:50:06.100 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:50:09.030 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.30
+18-Dec-2026 16:50:09.034 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 13 2024 20:26:16 UTC
+18-Dec-2026 16:50:09.035 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.30.0
+18-Dec-2026 16:50:09.035 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+18-Dec-2026 16:50:09.035 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+18-Dec-2026 16:50:09.035 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+18-Dec-2026 16:50:09.035 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+18-Dec-2026 16:50:09.036 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+18-Dec-2026 16:50:09.036 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+18-Dec-2026 16:50:09.036 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:50:09.036 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:50:09.048 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\conf\logging.properties
+18-Dec-2026 16:50:09.048 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+18-Dec-2026 16:50:09.049 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+18-Dec-2026 16:50:09.049 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+18-Dec-2026 16:50:09.049 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+18-Dec-2026 16:50:09.049 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+18-Dec-2026 16:50:09.049 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+18-Dec-2026 16:50:09.049 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+18-Dec-2026 16:50:09.049 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+18-Dec-2026 16:50:09.050 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:50:09.050 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:50:09.050 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\temp
+18-Dec-2026 16:50:09.053 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+18-Dec-2026 16:50:09.058 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+18-Dec-2026 16:50:09.247 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:50:09.276 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [403] milliseconds
+18-Dec-2026 16:50:09.311 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+18-Dec-2026 16:50:09.311 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.30]
+18-Dec-2026 16:50:09.333 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+18-Dec-2026 16:50:09.663 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+18-Dec-2026 16:50:09.762 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war] has finished in [429] ms
+18-Dec-2026 16:50:09.763 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs]
+18-Dec-2026 16:50:09.795 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs] has finished in [32] ms
+18-Dec-2026 16:50:09.796 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples]
+18-Dec-2026 16:50:10.010 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+18-Dec-2026 16:50:10.011 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/examples] startup failed due to previous errors
+18-Dec-2026 16:50:10.024 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples] has finished in [227] ms
+18-Dec-2026 16:50:10.024 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager]
+18-Dec-2026 16:50:10.067 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager] has finished in [43] ms
+18-Dec-2026 16:50:10.068 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager]
+18-Dec-2026 16:50:10.105 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager] has finished in [38] ms
+18-Dec-2026 16:50:10.106 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT]
+18-Dec-2026 16:50:10.134 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT] has finished in [27] ms
+18-Dec-2026 16:50:10.141 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:50:10.203 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [927] milliseconds
+18-Dec-2026 16:58:30.068 INFO [main] org.apache.catalina.core.StandardServer.await A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+18-Dec-2026 16:58:30.069 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:58:30.252 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+18-Dec-2026 16:58:30.252 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-1-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 16:58:30.252 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-2-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 16:58:30.252 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-3-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 16:58:30.264 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:58:30.280 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:58:33.489 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.30
+18-Dec-2026 16:58:33.493 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 13 2024 20:26:16 UTC
+18-Dec-2026 16:58:33.493 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.30.0
+18-Dec-2026 16:58:33.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+18-Dec-2026 16:58:33.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+18-Dec-2026 16:58:33.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+18-Dec-2026 16:58:33.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+18-Dec-2026 16:58:33.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+18-Dec-2026 16:58:33.495 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+18-Dec-2026 16:58:33.495 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:58:33.495 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\conf\logging.properties
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 16:58:33.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\temp
+18-Dec-2026 16:58:33.526 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+18-Dec-2026 16:58:33.532 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+18-Dec-2026 16:58:33.752 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:58:33.785 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [464] milliseconds
+18-Dec-2026 16:58:33.837 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+18-Dec-2026 16:58:33.838 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.30]
+18-Dec-2026 16:58:33.864 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+18-Dec-2026 16:58:34.707 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+18-Dec-2026 16:58:34.816 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war] has finished in [953] ms
+18-Dec-2026 16:58:34.817 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs]
+18-Dec-2026 16:58:34.862 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs] has finished in [44] ms
+18-Dec-2026 16:58:34.862 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples]
+18-Dec-2026 16:58:35.095 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+18-Dec-2026 16:58:35.096 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/examples] startup failed due to previous errors
+18-Dec-2026 16:58:35.101 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples] has finished in [239] ms
+18-Dec-2026 16:58:35.110 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager]
+18-Dec-2026 16:58:35.156 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager] has finished in [46] ms
+18-Dec-2026 16:58:35.157 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager]
+18-Dec-2026 16:58:35.197 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager] has finished in [40] ms
+18-Dec-2026 16:58:35.198 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT]
+18-Dec-2026 16:58:35.223 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT] has finished in [26] ms
+18-Dec-2026 16:58:35.229 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 16:58:35.293 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [1507] milliseconds
+18-Dec-2026 17:01:51.622 INFO [main] org.apache.catalina.core.StandardServer.await A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+18-Dec-2026 17:01:51.622 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:01:51.767 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+18-Dec-2026 17:01:51.771 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-1-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:01:51.775 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:01:51.787 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:01:54.866 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.30
+18-Dec-2026 17:01:54.870 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 13 2024 20:26:16 UTC
+18-Dec-2026 17:01:54.870 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.30.0
+18-Dec-2026 17:01:54.870 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+18-Dec-2026 17:01:54.871 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+18-Dec-2026 17:01:54.871 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+18-Dec-2026 17:01:54.871 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+18-Dec-2026 17:01:54.872 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+18-Dec-2026 17:01:54.872 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+18-Dec-2026 17:01:54.872 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:01:54.872 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:01:54.884 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\conf\logging.properties
+18-Dec-2026 17:01:54.884 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+18-Dec-2026 17:01:54.884 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+18-Dec-2026 17:01:54.884 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+18-Dec-2026 17:01:54.884 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+18-Dec-2026 17:01:54.884 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+18-Dec-2026 17:01:54.885 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+18-Dec-2026 17:01:54.885 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+18-Dec-2026 17:01:54.885 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+18-Dec-2026 17:01:54.885 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:01:54.885 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:01:54.885 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\temp
+18-Dec-2026 17:01:54.888 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+18-Dec-2026 17:01:54.894 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+18-Dec-2026 17:01:55.088 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:01:55.115 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [380] milliseconds
+18-Dec-2026 17:01:55.151 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+18-Dec-2026 17:01:55.152 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.30]
+18-Dec-2026 17:01:55.174 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+18-Dec-2026 17:01:55.935 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+18-Dec-2026 17:01:56.063 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war] has finished in [889] ms
+18-Dec-2026 17:01:56.064 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs]
+18-Dec-2026 17:01:56.098 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs] has finished in [34] ms
+18-Dec-2026 17:01:56.099 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples]
+18-Dec-2026 17:01:56.263 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+18-Dec-2026 17:01:56.264 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/examples] startup failed due to previous errors
+18-Dec-2026 17:01:56.273 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples] has finished in [175] ms
+18-Dec-2026 17:01:56.274 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager]
+18-Dec-2026 17:01:56.304 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager] has finished in [30] ms
+18-Dec-2026 17:01:56.305 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager]
+18-Dec-2026 17:01:56.332 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager] has finished in [27] ms
+18-Dec-2026 17:01:56.332 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT]
+18-Dec-2026 17:01:56.354 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT] has finished in [22] ms
+18-Dec-2026 17:01:56.361 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:01:56.420 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [1304] milliseconds
+18-Dec-2026 17:05:29.460 INFO [main] org.apache.catalina.core.StandardServer.await A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+18-Dec-2026 17:05:29.460 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:05:29.608 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+18-Dec-2026 17:05:29.614 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-1-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:05:29.615 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-2-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:05:29.615 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-4-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:05:29.615 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-8-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:05:29.616 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-11-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:05:29.616 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-12-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:05:29.616 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-13-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:05:29.624 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:05:29.636 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:05:32.541 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.30
+18-Dec-2026 17:05:32.546 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 13 2024 20:26:16 UTC
+18-Dec-2026 17:05:32.546 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.30.0
+18-Dec-2026 17:05:32.546 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+18-Dec-2026 17:05:32.547 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+18-Dec-2026 17:05:32.547 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+18-Dec-2026 17:05:32.547 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+18-Dec-2026 17:05:32.547 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+18-Dec-2026 17:05:32.547 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+18-Dec-2026 17:05:32.547 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:05:32.547 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:05:32.557 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\conf\logging.properties
+18-Dec-2026 17:05:32.557 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+18-Dec-2026 17:05:32.558 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+18-Dec-2026 17:05:32.558 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+18-Dec-2026 17:05:32.558 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+18-Dec-2026 17:05:32.558 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+18-Dec-2026 17:05:32.558 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+18-Dec-2026 17:05:32.558 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+18-Dec-2026 17:05:32.558 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+18-Dec-2026 17:05:32.558 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:05:32.559 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:05:32.559 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\temp
+18-Dec-2026 17:05:32.562 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+18-Dec-2026 17:05:32.566 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+18-Dec-2026 17:05:32.723 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:05:32.747 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [356] milliseconds
+18-Dec-2026 17:05:32.789 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+18-Dec-2026 17:05:32.790 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.30]
+18-Dec-2026 17:05:32.810 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+18-Dec-2026 17:05:33.540 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+18-Dec-2026 17:05:33.629 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war] has finished in [819] ms
+18-Dec-2026 17:05:33.629 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs]
+18-Dec-2026 17:05:33.654 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs] has finished in [25] ms
+18-Dec-2026 17:05:33.654 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples]
+18-Dec-2026 17:05:33.803 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+18-Dec-2026 17:05:33.803 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/examples] startup failed due to previous errors
+18-Dec-2026 17:05:33.822 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples] has finished in [168] ms
+18-Dec-2026 17:05:33.822 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager]
+18-Dec-2026 17:05:33.851 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager] has finished in [29] ms
+18-Dec-2026 17:05:33.851 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager]
+18-Dec-2026 17:05:33.878 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager] has finished in [27] ms
+18-Dec-2026 17:05:33.878 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT]
+18-Dec-2026 17:05:33.901 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT] has finished in [23] ms
+18-Dec-2026 17:05:33.905 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:05:33.966 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [1209] milliseconds
+18-Dec-2026 17:11:13.039 INFO [main] org.apache.catalina.core.StandardServer.await A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+18-Dec-2026 17:11:13.040 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:11:13.184 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+18-Dec-2026 17:11:13.189 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-1-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:11:13.190 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-2-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:11:13.190 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-3-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:11:13.190 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-5-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:11:13.190 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-8-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:11:13.191 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-10-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:11:13.191 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-11-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:11:13.196 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:11:13.202 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:11:16.687 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.30
+18-Dec-2026 17:11:16.691 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 13 2024 20:26:16 UTC
+18-Dec-2026 17:11:16.691 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.30.0
+18-Dec-2026 17:11:16.691 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+18-Dec-2026 17:11:16.692 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+18-Dec-2026 17:11:16.692 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+18-Dec-2026 17:11:16.692 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+18-Dec-2026 17:11:16.692 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+18-Dec-2026 17:11:16.692 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+18-Dec-2026 17:11:16.692 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:11:16.692 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:11:16.708 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\conf\logging.properties
+18-Dec-2026 17:11:16.709 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+18-Dec-2026 17:11:16.709 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+18-Dec-2026 17:11:16.710 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+18-Dec-2026 17:11:16.710 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+18-Dec-2026 17:11:16.710 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+18-Dec-2026 17:11:16.710 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+18-Dec-2026 17:11:16.710 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+18-Dec-2026 17:11:16.710 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+18-Dec-2026 17:11:16.710 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:11:16.710 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:11:16.711 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\temp
+18-Dec-2026 17:11:16.713 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+18-Dec-2026 17:11:16.720 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+18-Dec-2026 17:11:16.946 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:11:16.989 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [476] milliseconds
+18-Dec-2026 17:11:17.062 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+18-Dec-2026 17:11:17.062 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.30]
+18-Dec-2026 17:11:17.097 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+18-Dec-2026 17:11:17.856 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+18-Dec-2026 17:11:17.954 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war] has finished in [856] ms
+18-Dec-2026 17:11:17.955 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs]
+18-Dec-2026 17:11:17.996 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs] has finished in [42] ms
+18-Dec-2026 17:11:17.996 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples]
+18-Dec-2026 17:11:18.374 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+18-Dec-2026 17:11:18.375 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/examples] startup failed due to previous errors
+18-Dec-2026 17:11:18.389 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples] has finished in [393] ms
+18-Dec-2026 17:11:18.390 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager]
+18-Dec-2026 17:11:18.431 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager] has finished in [41] ms
+18-Dec-2026 17:11:18.432 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager]
+18-Dec-2026 17:11:18.467 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager] has finished in [35] ms
+18-Dec-2026 17:11:18.467 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT]
+18-Dec-2026 17:11:18.504 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT] has finished in [37] ms
+18-Dec-2026 17:11:18.510 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:11:18.578 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [1588] milliseconds
+18-Dec-2026 17:14:49.967 INFO [main] org.apache.catalina.core.StandardServer.await A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+18-Dec-2026 17:14:49.967 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:14:50.144 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+18-Dec-2026 17:14:50.149 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-1-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:14:50.150 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-2-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:14:50.150 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-4-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:14:50.150 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-5-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:14:50.150 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [medibook] appears to have started a thread named [HttpClient-6-SelectorManager] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21.1/sun.nio.ch.WEPoll.wait(Native Method)
+ java.base@17.0.21.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:111)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:129)
+ java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:141)
+ platform/java.net.http@17.0.21.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1301)
+18-Dec-2026 17:14:50.156 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:14:50.174 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:14:53.247 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.30
+18-Dec-2026 17:14:53.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 13 2024 20:26:16 UTC
+18-Dec-2026 17:14:53.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.30.0
+18-Dec-2026 17:14:53.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+18-Dec-2026 17:14:53.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+18-Dec-2026 17:14:53.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+18-Dec-2026 17:14:53.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+18-Dec-2026 17:14:53.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+18-Dec-2026 17:14:53.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+18-Dec-2026 17:14:53.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:14:53.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\conf\logging.properties
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\temp
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+18-Dec-2026 17:14:53.262 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+18-Dec-2026 17:14:53.434 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:14:53.450 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [358] milliseconds
+18-Dec-2026 17:14:53.496 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+18-Dec-2026 17:14:53.496 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.30]
+18-Dec-2026 17:14:53.528 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war]
+18-Dec-2026 17:14:54.321 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+18-Dec-2026 17:14:54.428 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\medibook.war] has finished in [900] ms
+18-Dec-2026 17:14:54.428 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs]
+18-Dec-2026 17:14:54.461 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\docs] has finished in [32] ms
+18-Dec-2026 17:14:54.461 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples]
+18-Dec-2026 17:14:54.621 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+18-Dec-2026 17:14:54.621 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/examples] startup failed due to previous errors
+18-Dec-2026 17:14:54.629 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\examples] has finished in [168] ms
+18-Dec-2026 17:14:54.629 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager]
+18-Dec-2026 17:14:54.672 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\host-manager] has finished in [43] ms
+18-Dec-2026 17:14:54.672 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager]
+18-Dec-2026 17:14:54.711 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\manager] has finished in [38] ms
+18-Dec-2026 17:14:54.711 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT]
+18-Dec-2026 17:14:54.731 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [D:\GitHup Repos\soa-assignment\tomcat\apache-tomcat-10.1.30\webapps\ROOT] has finished in [20] ms
+18-Dec-2026 17:14:54.744 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+18-Dec-2026 17:14:54.806 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [1339] milliseconds

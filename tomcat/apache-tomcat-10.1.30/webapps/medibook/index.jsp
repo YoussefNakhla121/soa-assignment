@@ -20,12 +20,11 @@
     </style>
 </head>
 <body>
+<%@ include file="/WEB-INF/navigation.jspf" %>
 <main>
     <h1>Find a doctor</h1>
     <p>Welcome, <c:out value="${sessionScope.patient_name}"/></p>
     <p class="muted">Browse doctors and view their available appointment slots.</p>
-    <p><a href="<c:url value='/LogoutServlet'/>">Logout</a></p>
-
     <form class="filter" action="<c:url value='/doctors'/>" method="get">
         <label for="specialty">Specialty</label>
         <select id="specialty" name="specialty">
