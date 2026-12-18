@@ -7,6 +7,7 @@
     <title>Confirm Booking | MediBook-33</title>
 </head>
 <body>
+<%@ include file="/WEB-INF/navigation.jspf" %>
 <main>
     <h1>Review &amp; Confirm Appointment</h1>
 

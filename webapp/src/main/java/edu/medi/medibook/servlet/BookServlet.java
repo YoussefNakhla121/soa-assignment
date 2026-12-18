@@ -3,6 +3,7 @@ package edu.medi.medibook.servlet;
 import com.google.gson.JsonObject;
 import edu.medi.medibook.client.ApiClient;
 import edu.medi.medibook.client.ApiClient.ApiResponse;
+import edu.medi.medibook.client.ErrorHelper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -34,13 +35,14 @@ public class BookServlet extends HttpServlet {
             doctorId = positiveInteger(request.getParameter("doctor_id"));
             slotId = positiveInteger(request.getParameter("slot_id"));
         } catch (IllegalArgumentException exception) {
-            forwardError(request, response, "A valid doctor and appointment slot are required.");
+            forwardError(request, response, HttpServletResponse.SC_BAD_REQUEST,
+                    "A valid doctor and appointment slot are required.");
             return;
         }
 
         String reason = request.getParameter("reason");
         if (reason == null || reason.trim().isEmpty() || reason.trim().length() > 255) {
-            forwardError(request, response,
+            forwardError(request, response, HttpServletResponse.SC_BAD_REQUEST,
                     "Reason for visit must be a non-empty value of at most 255 characters.");
             return;
         }
@@ -56,13 +58,15 @@ public class BookServlet extends HttpServlet {
                 "/api/appointments/book",
                 body);
         if (result.getStatus() == 409) {
-            forwardError(request, response, "This slot was just taken, pick another");
+            forwardError(request, response, HttpServletResponse.SC_CONFLICT,
+                    "This slot was just taken, pick another");
             return;
         }
         if (result.getStatus() < 200 || result.getStatus() >= 300) {
             forwardError(request, response,
+                    result.isUnavailable() ? HttpServletResponse.SC_SERVICE_UNAVAILABLE : result.getStatus(),
                     result.isUnavailable()
-                            ? ApiClient.UNAVAILABLE_MESSAGE
+                            ? ErrorHelper.UNAVAILABLE_MESSAGE
                             : ApiClient.errorMessage(result.getBody()));
             return;
         }
@@ -102,9 +106,11 @@ public class BookServlet extends HttpServlet {
     }
 
     private static void forwardError(
-            HttpServletRequest request, HttpServletResponse response, String message)
+            HttpServletRequest request,
+            HttpServletResponse response,
+            int status,
+            String message)
             throws ServletException, IOException {
-        request.setAttribute("errorMessage", message);
-        request.getRequestDispatcher("/error.jsp").forward(request, response);
+        ErrorHelper.show(request, response, status, message);
     }
 }

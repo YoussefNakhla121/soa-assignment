@@ -40,6 +40,7 @@ public class DoctorServlet extends HttpServlet {
             BrowseSupport.forwardError(
                     request,
                     response,
+                    BrowseSupport.responseStatus(allResponse),
                     BrowseSupport.errorMessage(allResponse.getJson(), allResponse.getStatus())
             );
             return;
@@ -49,7 +50,8 @@ public class DoctorServlet extends HttpServlet {
         try {
             allDoctors = doctorList(allResponse.getJson());
         } catch (IllegalArgumentException exception) {
-            BrowseSupport.forwardError(request, response, exception.getMessage());
+            BrowseSupport.forwardError(request, response,
+                    HttpServletResponse.SC_BAD_GATEWAY, exception.getMessage());
             return;
         }
 
@@ -74,6 +76,7 @@ public class DoctorServlet extends HttpServlet {
                 BrowseSupport.forwardError(
                         request,
                         response,
+                        BrowseSupport.responseStatus(filteredResponse),
                         BrowseSupport.errorMessage(
                                 filteredResponse.getJson(),
                                 filteredResponse.getStatus()
@@ -84,7 +87,8 @@ public class DoctorServlet extends HttpServlet {
             try {
                 doctors = doctorList(filteredResponse.getJson());
             } catch (IllegalArgumentException exception) {
-                BrowseSupport.forwardError(request, response, exception.getMessage());
+                BrowseSupport.forwardError(request, response,
+                        HttpServletResponse.SC_BAD_GATEWAY, exception.getMessage());
                 return;
             }
         }

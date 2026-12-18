@@ -1,0 +1,8 @@
+<header>
+    <nav>
+        <a href="<c:url value='/doctors'/>">Doctors</a>
+        <a href="<c:url value='/my-appointments'/>">My appointments</a>
+        <a href="<c:url value='/doctor.jsp'/>">Doctor dashboard</a>
+        <a href="<c:url value='/LogoutServlet'/>">Logout</a>
+    </nav>
+</header>

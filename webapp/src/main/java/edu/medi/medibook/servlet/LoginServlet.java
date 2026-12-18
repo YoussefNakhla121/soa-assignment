@@ -3,6 +3,7 @@ package edu.medi.medibook.servlet;
 import com.google.gson.JsonObject;
 import edu.medi.medibook.client.ApiClient;
 import edu.medi.medibook.client.ApiClient.ApiResponse;
+import edu.medi.medibook.client.ErrorHelper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -37,7 +38,10 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
-        request.setAttribute("errorMessage", ApiClient.errorMessage(result.getBody()));
-        request.getRequestDispatcher("/error.jsp").forward(request, response);
+        ErrorHelper.show(request, response,
+                result.isUnavailable() ? HttpServletResponse.SC_SERVICE_UNAVAILABLE : result.getStatus(),
+                result.isUnavailable()
+                        ? ErrorHelper.UNAVAILABLE_MESSAGE
+                        : ApiClient.errorMessage(result.getBody()));
     }
 }

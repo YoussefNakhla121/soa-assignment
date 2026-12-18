@@ -29,7 +29,8 @@ public class SlotServlet extends HttpServlet {
             throws ServletException, IOException {
         String doctorId = request.getParameter("doctorId");
         if (doctorId == null || !doctorId.matches("[1-9][0-9]*")) {
-            BrowseSupport.forwardError(request, response, "A valid doctor ID is required.");
+            BrowseSupport.forwardError(request, response,
+                    HttpServletResponse.SC_BAD_REQUEST, "A valid doctor ID is required.");
             return;
         }
 
@@ -53,6 +54,7 @@ public class SlotServlet extends HttpServlet {
             BrowseSupport.forwardError(
                     request,
                     response,
+                    BrowseSupport.responseStatus(slotsResponse),
                     BrowseSupport.errorMessage(slotsResponse.getJson(), slotsResponse.getStatus())
             );
             return;
@@ -88,7 +90,8 @@ public class SlotServlet extends HttpServlet {
                 slotsByDate.computeIfAbsent(slotDate, _key -> new ArrayList<>()).add(values);
             }
         } catch (IllegalArgumentException exception) {
-            BrowseSupport.forwardError(request, response, exception.getMessage());
+            BrowseSupport.forwardError(request, response,
+                    HttpServletResponse.SC_BAD_GATEWAY, exception.getMessage());
             return;
         }
 

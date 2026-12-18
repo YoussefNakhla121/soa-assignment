@@ -3,6 +3,7 @@ package medibook.web;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import edu.medi.medibook.client.ApiClient;
+import edu.medi.medibook.client.ErrorHelper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -39,8 +40,22 @@ final class BrowseSupport {
             HttpServletResponse response,
             String message
     ) throws ServletException, IOException {
-        request.setAttribute("errorMessage", message);
-        request.getRequestDispatcher("/error.jsp").forward(request, response);
+        forwardError(request, response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, message);
+    }
+
+    static void forwardError(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            int status,
+            String message
+    ) throws ServletException, IOException {
+        ErrorHelper.show(request, response, status, message);
+    }
+
+    static int responseStatus(ApiClient.ApiResponse apiResponse) {
+        return apiResponse.isUnavailable()
+                ? HttpServletResponse.SC_SERVICE_UNAVAILABLE
+                : apiResponse.getStatus();
     }
 
     static String requiredString(JsonObject object, String field) {

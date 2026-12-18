@@ -54,9 +54,11 @@ public class ApiClient {
     }
 
     public static String errorMessage(JsonObject body) {
-        if (body != null && body.has("error")) {
+        if (body != null && body.has("error")
+                && body.get("error").isJsonObject()) {
             JsonObject error = body.getAsJsonObject("error");
-            if (error.has("message") && !error.get("message").isJsonNull()) {
+            if (error.has("message") && error.get("message").isJsonPrimitive()
+                    && !error.get("message").isJsonNull()) {
                 return error.get("message").getAsString();
             }
         }
@@ -66,7 +68,7 @@ public class ApiClient {
     private ApiResponse send(String baseUrl, String path, String method, JsonObject body) {
         HttpRequest.Builder builder = HttpRequest.newBuilder()
                 .uri(URI.create(baseUrl + path))
-                .timeout(Duration.ofSeconds(10))
+                .timeout(Duration.ofSeconds(3))
                 .header("Accept", "application/json");
 
         if ("GET".equals(method)) {
@@ -93,8 +95,6 @@ public class ApiClient {
             return ApiResponse.unavailable();
         } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
-            return ApiResponse.unavailable();
-        } catch (RuntimeException exception) {
             return ApiResponse.unavailable();
         }
     }
