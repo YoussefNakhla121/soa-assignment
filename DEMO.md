@@ -1,5 +1,11 @@
 # MediBook Phase 3 Demo
 
+Demo accounts use password `Demo123!`:
+
+- `demo1.noinsurance33@example.com` (patient ID 10)
+- `demo2.basic33@example.com` (patient ID 11)
+- `demo3.gold33@example.com` (patient ID 12)
+
 1. **Login**
    - Open `http://localhost:8080/medibook/login.jsp`.
    - Say: “The user logs in through the Patient service, and the session is used across the JSP pages.”
@@ -36,3 +42,12 @@
    - Stop one required service, such as Patient or Doctor.
    - Send the matching Patient or doctor-by-date request and show `503 SERVICE_UNAVAILABLE`.
    - Say: “The system fails clearly, without inventing success or changing the database state.”
+
+## Verified Phase 3 evidence
+
+- Happy path: booking returned `201`, invoice and two notification rows were created, cancel returned `200`, slot 4 became `AVAILABLE`, rebooking returned `201`, and completion returned `200`.
+- Doctor down: doctor-by-date and cancel returned `503`; appointment 3 remained `CONFIRMED` and slot 3 remained `BOOKED`.
+- Billing down: cancel returned `503`; appointment 4 remained `CONFIRMED` and slot 2 remained `BOOKED`.
+- Patient down: complete returned `503`; appointment 5 remained `CONFIRMED`.
+- Notification down: complete still returned `200`.
+- Appointment down: patient appointments returned `503`.

@@ -6,10 +6,10 @@ IS434 Service-Oriented Architecture project (Team 33). All services use MySQL Co
 
 | Member | Name | ID | Phase 1 | Phase 2 | Phase 3 |
 |---|---|---|---|---|---|
-| Member 1 | Youssef Adel | 20230500 | Database, Doctor & Schedule Service (`:5002`) | Notification Service (`:5005`), Appointment GET endpoints | Cancel and complete flows, billing cancel invoice, `service_client.py` (TODO: confirm this member holds Member 1 in Phase 3) |
-| Member 2 | Mahmoud Adel | 20230617 | Patient Service (`:5004`), Billing Service (`:5003`) | Billing quote, create invoice, get invoice | Patient appointments list, doctor-by-date list, README, start and demo scripts (TODO: confirm this member holds Member 2 in Phase 3) |
-| Member 3 | Moaaz Ahmed | 20230408 | Tomcat webapp core, `ApiClient`, session/auth, register & login | Book button, `QuoteServlet`, `book.jsp`, `BookServlet`, `confirmation.jsp`, Postman merge, README, zip | Error page and helper, my-appointments, navigation (TODO: confirm this member holds Member 3 in Phase 3) |
-| Member 4 | Ali Atef | 20230236 | Service skeletons, browse doctors & available slots | Appointment `POST /api/appointments/book` with compensation | Doctor dashboard, Postman merge, zip and repo checks (TODO: confirm this member holds Member 4 in Phase 3) |
+| Member 1 | Youssef Adel | 20230500 | Database, Doctor & Schedule Service (`:5002`) | Notification Service (`:5005`), Appointment GET endpoints | Cancel and complete flows, billing cancel invoice, `service_client.py` |
+| Member 2 | Mahmoud Adel | 20230617 | Patient Service (`:5004`), Billing Service (`:5003`) | Billing quote, create invoice, get invoice | Patient appointments list, doctor-by-date list, README, start and demo scripts |
+| Member 3 | Moaaz Ahmed | 20230408 | Tomcat webapp core, `ApiClient`, session/auth, register & login | Book button, `QuoteServlet`, `book.jsp`, `BookServlet`, `confirmation.jsp`, Postman merge, README, zip | Error page and helper, my-appointments, navigation |
+| Member 4 | Ali Atef | 20230236 | Service skeletons, browse doctors & available slots | Appointment `POST /api/appointments/book` with compensation | Doctor dashboard, Postman merge, zip and repo checks |
 
 ## Prerequisites
 
@@ -95,7 +95,7 @@ Make sure `slot_id` (default `2` for Doctor `1`) is `AVAILABLE` before running t
    1. `database/schema.sql`
    2. `database/sample_data.sql`
 2. The application DB user is `root` with password `nodecomplete`, connecting to `localhost:3306` and database `clinic_system`.
-3. Start all five Flask services by running `start_all.bat` from the repository root. The script opens Doctor (`5002`), Billing (`5003`), Patient (`5004`), Notification (`5005`), and Appointment (`5001`) in separate windows, in that order.
+3. Start all five Flask services by running `start_all.bat` on Windows or `./start_all.sh` on Linux. The script starts Doctor (`5002`), Billing (`5003`), Patient (`5004`), Notification (`5005`), and Appointment (`5001`).
 4. Build and deploy the JSP application with Maven/Tomcat 10:
    - Run `mvn clean package` inside `webapp/`.
    - Copy `webapp/target/medibook.war` to `tomcat/apache-tomcat-10.1.30/webapps/` or your active Tomcat `webapps/` directory.
@@ -107,18 +107,18 @@ Make sure `slot_id` (default `2` for Doctor `1`) is `AVAILABLE` before running t
    - Notification: `http://localhost:5005/health`
    - Appointment: `http://localhost:5001/health`
    - Webapp: `http://localhost:8080/medibook/login.jsp`
+   - On this Linux workspace, port `8080` is occupied by another process. The verified bundled-Tomcat webapp is available at `http://localhost:18080/medibook/login.jsp`.
 6. Import `postman/MediBook - Member 2 Phase 3.postman_collection.json` for the Member 2 patient and doctor-by-date checks.
 
-### Test data placeholders
+### Demo test accounts
 
-The following test patients and test accounts must be confirmed before the demo:
+All three accounts use password `Demo123!`:
 
-- Test patient 1: **TODO - name, email, password, and patient ID**
-- Test patient 2: **TODO - name, email, password, and patient ID**
-- Test patient 3: **TODO - name, email, password, and patient ID**
-- Test account 1: **TODO - login email and password**
-- Test account 2: **TODO - login email and password**
-- Test account 3: **TODO - login email and password**
+- No-insurance patient: ID `10`, `demo1.noinsurance33@example.com`
+- BASIC patient: ID `11`, `demo2.basic33@example.com`
+- GOLD patient: ID `12`, `demo3.gold33@example.com`
+
+These accounts were registered through `POST /api/patients/register`.
 
 ### Phase 3 failure rules
 
