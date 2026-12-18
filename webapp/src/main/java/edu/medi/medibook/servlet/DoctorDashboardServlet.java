@@ -120,7 +120,17 @@ public class DoctorDashboardServlet extends HttpServlet {
                                     ? pObj.get("name").getAsString()
                                     : ("Patient #" + patientId);
                         } else {
-                            patientName = "Patient #" + patientId;
+                            ErrorHelper.show(
+                                    request,
+                                    response,
+                                    pResp.isUnavailable()
+                                            ? HttpServletResponse.SC_SERVICE_UNAVAILABLE
+                                            : pResp.getStatus(),
+                                    pResp.isUnavailable()
+                                            ? ErrorHelper.UNAVAILABLE_MESSAGE
+                                            : ApiClient.errorMessage(pResp.getBody())
+                            );
+                            return;
                         }
                         patientCache.put(patientId, patientName);
                     }

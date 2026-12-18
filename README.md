@@ -81,7 +81,7 @@ All 5 services include `requirements.txt`. Ensure Flask threading remains enable
 
 ## Postman
 
-Import the merged Phase 1 + Phase 2 collection:
+Import the merged Phase 1, Phase 2, and Phase 3 collection:
 
 - `postman/medibook-33.postman_collection.json`
 

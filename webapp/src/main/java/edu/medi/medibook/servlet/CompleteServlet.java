@@ -15,7 +15,6 @@ import java.nio.charset.StandardCharsets;
 
 @WebServlet("/CompleteServlet")
 public class CompleteServlet extends HttpServlet {
-    private static final String APPOINTMENT_BASE = "http://localhost:5001";
     private final ApiClient apiClient = new ApiClient();
 
     @Override
@@ -30,8 +29,9 @@ public class CompleteServlet extends HttpServlet {
             return;
         }
 
+        String appointmentBase = resolveUrl(apiClient.getAppointmentServiceUrl(), "http://localhost:5001");
         ApiResponse resp = apiClient.put(
-                APPOINTMENT_BASE,
+                appointmentBase,
                 "/api/appointments/" + appointmentIdRaw + "/complete",
                 null
         );
@@ -56,5 +56,13 @@ public class CompleteServlet extends HttpServlet {
                         ? ErrorHelper.UNAVAILABLE_MESSAGE
                         : ApiClient.errorMessage(resp.getBody())
         );
+    }
+
+    private static String resolveUrl(String configured, String fallback) {
+        if (configured == null || configured.trim().isEmpty()) {
+            return fallback;
+        }
+        String trimmed = configured.trim();
+        return trimmed.endsWith("/") ? trimmed.substring(0, trimmed.length() - 1) : trimmed;
     }
 }
