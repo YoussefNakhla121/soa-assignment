@@ -8,7 +8,7 @@
 <body>
   <nav>
     <a href="<%= request.getContextPath() %>/doctors">Doctors</a> |
-    <a href="<%= request.getContextPath() %>/MyAppointmentsServlet">My appointments</a> |
+    <a href="<%= request.getContextPath() %>/my-appointments">My appointments</a> |
     <a href="<%= request.getContextPath() %>/DoctorDashboardServlet">Doctor dashboard</a> |
     <a href="<%= request.getContextPath() %>/LogoutServlet">Logout</a>
   </nav>
