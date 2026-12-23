@@ -19,8 +19,8 @@
     <label for="doctor_id">Doctor:</label>
     <select id="doctor_id" name="doctor_id">
       <%
-        List> doctors =
-            (List>) request.getAttribute("doctors");
+        List<Map<String, Object>> doctors =
+            (List<Map<String, Object>>) request.getAttribute("doctors");
         Integer selectedDoctorId = (Integer) request.getAttribute("selectedDoctorId");
         if (doctors != null) {
           for (Map<String, Object> d : doctors) {
@@ -40,8 +40,8 @@
   </form>
 
   <%
-    List> appointments =
-        (List>) request.getAttribute("appointments");
+    List<Map<String, Object>> appointments =
+        (List<Map<String, Object>>) request.getAttribute("appointments");
     if (appointments == null || appointments.isEmpty()) {
   %>
     <p>No appointments on this date</p>
